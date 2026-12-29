@@ -1,1 +1,315 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Manager | مدیریت شخصی</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial;
+background:#f3f5f9;
+color:#253044;
+}
+header{
+background:#17243a;
+color:white;
+padding:20px 30px;
+font-size:22px;
+font-weight:bold;
+}
+.container{display:flex;min-height:calc(100vh - 65px)}
+aside{
+width:230px;
+background:#202f46;
+padding:20px 12px;
+}
+aside button{
+display:block;
+width:100%;
+padding:15px;
+margin-bottom:8px;
+border:0;
+border-radius:8px;
+background:transparent;
+color:white;
+text-align:right;
+font-size:15px;
+cursor:pointer;
+}
+aside button:hover,aside button.active{
+background:#344968;
+}
+main{flex:1;padding:30px;min-width:0}
+h2{margin-top:0}
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin:25px 0;
+}
+.card{
+background:white;
+padding:22px;
+border-radius:12px;
+box-shadow:0 2px 10px #0000000a;
+}
+.card strong{font-size:28px;display:block;margin-top:12px}
+.panel{
+background:white;
+padding:25px;
+border-radius:12px;
+margin-top:20px;
+}
+input,textarea,select{
+width:100%;
+padding:13px;
+border:1px solid #dce1e9;
+border-radius:8px;
+margin:8px 0 15px;
+font-family:inherit;
+font-size:14px;
+}
+textarea{min-height:110px}
+.add{
+background:#2878d0;
+color:white;
+border:0;
+padding:12px 25px;
+border-radius:8px;
+cursor:pointer;
+font-family:inherit;
+}
+.item{
+padding:15px;
+border-bottom:1px solid #eee;
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+.delete{
+color:#d33;
+border:0;
+background:none;
+cursor:pointer;
+}
+.page{display:none}
+.page.active{display:block}
+@media(max-width:650px){
+.container{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+aside button{min-width:110px;text-align:center;padding:12px 8px}
+main{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>Life Manager | مدیریت زندگی</header>
+
+<div class="container">
+
+<aside>
+<button class="active" onclick="showPage('home',this)">🏠 داشبورد</button>
+<button onclick="showPage('plans',this)">📅 برنامه‌ریزی</button>
+<button onclick="showPage('goals',this)">🎯 اهداف</button>
+<button onclick="showPage('projects',this)">📁 پروژه‌ها</button>
+<button onclick="showPage('notes',this)">📝 یادداشت‌ها</button>
+<button onclick="showPage('finance',this)">💰 امور مالی</button>
+</aside>
+
+<main>
+
+<section id="home" class="page active">
+<h2>داشبورد مدیریتی</h2>
+<p>به فضای مدیریت شخصی خودت خوش آمدی.</p>
+
+<div class="cards">
+<div class="card">برنامه‌ها<strong id="count-plans">۰</strong></div>
+<div class="card">اهداف<strong id="count-goals">۰</strong></div>
+<div class="card">پروژه‌ها<strong id="count-projects">۰</strong></div>
+<div class="card">یادداشت‌ها<strong id="count-notes">۰</strong></div>
+</div>
+
+<div class="panel">
+<h3>آخرین فعالیت‌ها</h3>
+<div id="recent">هنوز اطلاعاتی ثبت نشده است.</div>
+</div>
+</section>
+
+<section id="plans" class="page">
+<h2>برنامه‌ریزی</h2>
+<div class="panel">
+<input id="planTitle" placeholder="عنوان برنامه">
+<input id="planDate" type="date">
+<textarea id="planText" placeholder="شرح برنامه"></textarea>
+<button class="add" onclick="addItem('plans','planTitle','planText','planDate')">ثبت برنامه</button>
+<div id="list-plans"></div>
+</div>
+</section>
+
+<section id="goals" class="page">
+<h2>اهداف من</h2>
+<div class="panel">
+<input id="goalTitle" placeholder="عنوان هدف">
+<textarea id="goalText" placeholder="شرح هدف و مسیر رسیدن به آن"></textarea>
+<button class="add" onclick="addItem('goals','goalTitle','goalText')">ثبت هدف</button>
+<div id="list-goals"></div>
+</div>
+</section>
+
+<section id="projects" class="page">
+<h2>مدیریت پروژه‌ها</h2>
+<div class="panel">
+<input id="projectTitle" placeholder="نام پروژه">
+<textarea id="projectText" placeholder="توضیحات پروژه"></textarea>
+<button class="add" onclick="addItem('projects','projectTitle','projectText')">ثبت پروژه</button>
+<div id="list-projects"></div>
+</div>
+</section>
+<section id="notes" class="page">
+<h2>دفتر یادداشت</h2>
+<div class="panel">
+<input id="noteTitle" placeholder="عنوان یادداشت">
+<textarea id="noteText" placeholder="هر چیزی که می‌خواهی اینجا بنویس..."></textarea>
+<button class="add" onclick="addItem('notes','noteTitle','noteText')">ذخیره یادداشت</button>
+<div id="list-notes"></div>
+</div>
+</section>
+
+<section id="finance" class="page">
+<h2>امور مالی</h2>
+<div class="panel">
+<input id="financeTitle" placeholder="عنوان تراکنش">
+<input id="financeAmount" type="number" placeholder="مبلغ">
+<select id="financeType">
+<option value="درآمد">درآمد</option>
+<option value="هزینه">هزینه</option>
+</select>
+<button class="add" onclick="addFinance()">ثبت تراکنش</button>
+<div id="list-finance"></div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script>
+const keys=['plans','goals','projects','notes','finance'];
+let data={};
+
+keys.forEach(k=>{
+data[k]=JSON.parse(localStorage.getItem('lm_'+k)||'[]');
+});
+
+function save(){
+keys.forEach(k=>{
+localStorage.setItem('lm_'+k,JSON.stringify(data[k]));
+});
+update();
+}
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function addItem(type,titleId,textId,dateId){
+let title=document.getElementById(titleId).value.trim();
+let text=document.getElementById(textId).value.trim();
+let date=dateId?document.getElementById(dateId).value:'';
+
+if(!title){alert('لطفاً عنوان را وارد کن');return;}
+
+data[type].unshift({
+id:Date.now(),title,text,date
+});
+
+document.getElementById(titleId).value='';
+document.getElementById(textId).value='';
+if(dateId)document.getElementById(dateId).value='';
+
+save();
+}
+
+function addFinance(){
+let title=document.getElementById('financeTitle').value.trim();
+let amount=document.getElementById('financeAmount').value;
+let type=document.getElementById('financeType').value;
+
+if(!title||!amount){alert('عنوان و مبلغ را وارد کن');return;}
+
+data.finance.unshift({
+id:Date.now(),title,amount,type
+});
+
+document.getElementById('financeTitle').value='';
+document.getElementById('financeAmount').value='';
+save();
+}
+
+function removeItem(type,id){
+if(!confirm('این مورد حذف شود؟'))return;
+data[type]=data[type].filter(x=>x.id!==id);
+save();
+}
+
+function render(type){
+let box=document.getElementById('list-'+type);
+if(!box)return;
+
+box.innerHTML='';
+
+data[type].forEach(x=>{
+let div=document.createElement('div');
+div.className='item';
+
+let info=document.createElement('span');
+info.textContent=type==='finance'
+?${x.title} | ${Number(x.amount).toLocaleString('fa-IR')} تومان | ${x.type}
+:${x.title}${x.date?' | '+x.date:''} — ${x.text};
+
+let del=document.createElement('button');
+del.className='delete';
+del.textContent='حذف';
+del.onclick=()=>removeItem(type,x.id);
+
+div.append(info,del);
+box.appendChild(div);
+});
+}
+
+function update(){
+keys.forEach(k=>{
+let count=document.getElementById('count-'+k);
+if(count)count.textContent=data[k].length.toLocaleString('fa-IR');
+render(k);
+});
+
+let recent=document.getElementById('recent');
+let all=keys.flatMap(k=>data[k].map(x=>({...x,category:k})))
+.sort((a,b)=>b.id-a.id).slice(0,5);
+
+recent.innerHTML='';
+if(!all.length){
+recent.textContent='هنوز اطلاعاتی ثبت نشده است.';
+return;
+}
+
+all.forEach(x=>{
+let p=document.createElement('p');
+p.textContent=x.title;
+recent.appendChild(p);
+});
+}
+
+update();
+</script>
+
+</body>
+</html>
