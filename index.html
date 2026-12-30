@@ -7,12 +7,14 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
 font-family:Tahoma,Arial;
 background:#f1f3f7;
 color:#253044;
 }
+
 header{
 background:#17243a;
 color:white;
@@ -20,12 +22,15 @@ padding:22px;
 font-size:21px;
 font-weight:bold;
 }
+
 .layout{display:flex;min-height:100vh}
+
 aside{
 width:230px;
 background:#202f46;
 padding:20px 12px;
 }
+
 aside button{
 display:block;
 width:100%;
@@ -39,30 +44,38 @@ text-align:right;
 font-size:14px;
 cursor:pointer;
 }
+
 aside button:hover,aside button.active{
 background:#405574;
 }
+
 main{flex:1;padding:28px;min-width:0}
+
 .page{display:none}
 .page.active{display:block}
+
 h2{margin-top:0}
+
 .cards{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
 gap:15px;
 margin:25px 0;
 }
+
 .card,.panel{
 background:white;
 padding:22px;
 border-radius:12px;
 box-shadow:0 3px 12px #00000008;
 }
+
 .card strong{
 display:block;
 font-size:27px;
 margin-top:12px;
 }
+
 input,textarea,select{
 width:100%;
 padding:13px;
@@ -72,8 +85,11 @@ border-radius:8px;
 font-family:inherit;
 font-size:14px;
 }
+
 textarea{min-height:100px}
+
 button{font-family:inherit}
+
 .primary{
 background:#2878d0;
 color:white;
@@ -82,6 +98,7 @@ padding:12px 22px;
 border-radius:8px;
 cursor:pointer;
 }
+
 .secondary{
 background:#e8edf5;
 border:0;
@@ -89,7 +106,7 @@ padding:10px 15px;
 border-radius:7px;
 cursor:pointer;
 }
-.search{max-width:450px}
+
 .item{
 background:#f8f9fc;
 padding:16px;
@@ -97,11 +114,16 @@ margin-top:12px;
 border-radius:9px;
 border-right:4px solid #2878d0;
 }
+
 .item h3{margin:0 0 10px}
 .item p{white-space:pre-wrap;line-height:1.9}
-.actions{display:flex;gap:8px;margin-top:12px}
-.edit{color:#176bc0}
-.delete{color:#d33}
+
+.actions{
+display:flex;
+gap:8px;
+margin-top:12px;
+}
+
 .actions button{
 background:white;
 border:1px solid #ddd;
@@ -109,6 +131,10 @@ padding:7px 12px;
 border-radius:6px;
 cursor:pointer;
 }
+
+.delete{color:#d33}
+.edit{color:#176bc0}
+
 .progress{
 height:9px;
 background:#e5e9f0;
@@ -116,12 +142,72 @@ border-radius:10px;
 overflow:hidden;
 margin:12px 0;
 }
+
 .progress div{
 height:100%;
 background:#299b70;
 }
-small{color:#777}
-.empty{color:#888;text-align:center;padding:25px}
+
+.notebook-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+margin-top:20px;
+}
+
+.notebook{
+background:white;
+border-radius:13px;
+padding:22px;
+border-top:5px solid #2878d0;
+box-shadow:0 3px 12px #00000008;
+cursor:pointer;
+}
+
+.notebook:hover{
+transform:translateY(-3px);
+}
+
+.notebook h3{margin-top:5px}
+
+.notebook p{
+color:#777;
+font-size:13px;
+line-height:1.8;
+}
+
+.chapter{
+background:#edf1f7;
+padding:14px;
+border-radius:9px;
+margin:12px 0;
+}
+
+.chapter h3{margin:0}
+
+.entry{
+background:white;
+padding:16px;
+border-radius:9px;
+margin-top:10px;
+border-right:3px solid #299b70;
+}
+
+.entry p{
+white-space:pre-wrap;
+line-height:2;
+}
+
+.back{
+margin-bottom:20px;
+}
+
+.empty{
+color:#888;
+text-align:center;
+padding:25px;
+}
+
 @media(max-width:650px){
 .layout{display:block}
 aside{
@@ -152,6 +238,7 @@ main{padding:16px}
 <button onclick="showPage('goals',this)">🎯 اهداف</button>
 <button onclick="showPage('projects',this)">📁 پروژه‌ها</button>
 <button onclick="showPage('notes',this)">📝 یادداشت‌ها</button>
+<button onclick="showPage('notebooks',this)">📚 دفترهای من</button>
 <button onclick="showPage('finance',this)">💰 امور مالی</button>
 </aside>
 
@@ -166,6 +253,7 @@ main{padding:16px}
 <div class="card">اهداف<strong id="count-goals">۰</strong></div>
 <div class="card">پروژه‌ها<strong id="count-projects">۰</strong></div>
 <div class="card">یادداشت‌ها<strong id="count-notes">۰</strong></div>
+<div class="card">دفترها<strong id="count-notebooks">۰</strong></div>
 </div>
 
 <div class="panel">
@@ -189,7 +277,7 @@ main{padding:16px}
 <h2>مدیریت اهداف</h2>
 <div class="panel">
 <input id="goalTitle" placeholder="عنوان هدف">
-<textarea id="goalText" placeholder="شرح هدف و مسیر رسیدن به آن"></textarea>
+<textarea id="goalText" placeholder="شرح هدف"></textarea>
 <label>درصد پیشرفت</label>
 <input id="goalProgress" type="number" min="0" max="100" value="0">
 <button class="primary" onclick="addGoal()">ثبت هدف</button>
@@ -201,7 +289,7 @@ main{padding:16px}
 <h2>مدیریت پروژه‌ها</h2>
 <div class="panel">
 <input id="projectTitle" placeholder="نام پروژه">
-<textarea id="projectText" placeholder="شرح پروژه و مراحل اجرا"></textarea>
+<textarea id="projectText" placeholder="شرح پروژه"></textarea>
 <button class="primary" onclick="addItem('projects','projectTitle','projectText')">ثبت پروژه</button>
 </div>
 <div id="list-projects"></div>
@@ -211,45 +299,94 @@ main{padding:16px}
 <h2>دفتر یادداشت</h2>
 <div class="panel">
 <input id="noteTitle" placeholder="عنوان یادداشت">
-<select id="noteCategory">
-<option>شخصی</option>
-<option>آموزشی</option>
-<option>ایده</option>
-<option>کاری</option>
-<option>سایر</option>
-</select>
-<textarea id="noteText" placeholder="هر چیزی که می‌خواهی بنویس..."></textarea>
+<textarea id="noteText" placeholder="متن یادداشت"></textarea>
 <button class="primary" onclick="addNote()">ذخیره یادداشت</button>
 </div>
 <div id="list-notes"></div>
 </section>
 
+<section id="notebooks" class="page">
+<h2>📚 دفترهای اختصاصی من</h2>
+<p>برای هر موضوع زندگی یک دفتر مستقل بساز.</p>
+
+<div class="panel">
+<h3>ساخت دفتر جدید</h3>
+<input id="bookTitle" placeholder="نام دفتر؛ مثلاً بازیگری">
+<textarea id="bookDescription" placeholder="توضیحات دفتر"></textarea>
+
+<label>رنگ دفتر</label>
+<select id="bookColor">
+<option value="#2878d0">آبی</option>
+<option value="#299b70">سبز</option>
+<option value="#9b59b6">بنفش</option>
+<option value="#d28a28">نارنجی</option>
+<option value="#d34d63">قرمز</option>
+</select>
+
+<button class="primary" onclick="addNotebook()">ساخت دفتر</button>
+</div>
+
+<div id="notebookGrid" class="notebook-grid"></div>
+</section>
+
+<section id="bookDetails" class="page">
+
+<button class="secondary back" onclick="showPage('notebooks',document.querySelector('[onclick*=notebooks]'))">← بازگشت به دفترها</button>
+
+<h2 id="bookHeading"></h2>
+<p id="bookDescriptionView"></p>
+
+<div class="panel">
+<h3>ساخت فصل جدید</h3>
+<input id="chapterTitle" placeholder="نام فصل">
+<button class="primary" onclick="addChapter()">ساخت فصل</button>
+</div>
+
+<div class="panel" style="margin-top:20px">
+<h3>ثبت مطلب جدید</h3>
+
+<label>انتخاب فصل</label>
+<select id="entryChapter"></select>
+
+<input id="entryTitle" placeholder="عنوان مطلب">
+<textarea id="entryText" placeholder="متن کامل مطلب را اینجا بنویس..."></textarea>
+
+<button class="primary" onclick="addEntry()">ذخیره مطلب</button>
+</div>
+
+<div id="bookContents"></div>
+
+<div class="panel" style="margin-top:20px">
+<button class="secondary" onclick="editNotebook()">ویرایش مشخصات دفتر</button>
+<button class="secondary" onclick="deleteNotebook()">حذف دفتر</button>
+</div>
+
+</section>
+
 <section id="finance" class="page">
 <h2>مدیریت مالی</h2>
+
 <div class="panel">
 <input id="financeTitle" placeholder="عنوان تراکنش">
-<input id="financeAmount" type="number" placeholder="مبلغ به تومان">
+<input id="financeAmount" type="number" placeholder="مبلغ">
 <select id="financeType">
 <option value="درآمد">درآمد</option>
 <option value="هزینه">هزینه</option>
 </select>
 <button class="primary" onclick="addFinance()">ثبت تراکنش</button>
 </div>
+
 <div class="cards">
-<div class="card">مجموع درآمد<strong id="income">۰</strong></div>
-<div class="card">مجموع هزینه<strong id="expense">۰</strong></div>
+<div class="card">درآمد<strong id="income">۰</strong></div>
+<div class="card">هزینه<strong id="expense">۰</strong></div>
 <div class="card">مانده<strong id="balance">۰</strong></div>
 </div>
+
 <div id="list-finance"></div>
 </section>
 
-<div class="panel" style="margin-top:25px">
-<input class="search" id="search" placeholder="🔍 جست‌وجو در اطلاعات این بخش..." oninput="update()">
-</div>
-
 </main>
 </div>
-
 <script>
 
 const keys=['plans','goals','projects','notes','finance'];
@@ -264,24 +401,24 @@ data[k]=[];
 }
 });
 
-let currentPage='home';
-let editing=null;
+let notebooks=JSON.parse(localStorage.getItem('lm_notebooks')||'[]');
+let currentBook=null;
 
 function save(){
 keys.forEach(k=>{
 localStorage.setItem('lm_'+k,JSON.stringify(data[k]));
 });
+localStorage.setItem('lm_notebooks',JSON.stringify(notebooks));
 update();
 }
 
 function showPage(id,btn){
-currentPage=id;
 document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+
 document.querySelectorAll('aside button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-document.getElementById('search').value='';
-update();
+
+if(btn && btn.closest('aside'))btn.classList.add('active');
 }
 
 function addItem(type,titleId,textId,dateId){
@@ -289,14 +426,10 @@ let title=document.getElementById(titleId).value.trim();
 let text=document.getElementById(textId).value.trim();
 let date=dateId?document.getElementById(dateId).value:'';
 
-if(!title){
-alert('عنوان را وارد کن');
-return;
-}
+if(!title){alert('عنوان را وارد کن');return;}
 
 data[type].unshift({
-id:Date.now(),
-title,text,date,
+id:Date.now(),title,text,date,
 created:new Date().toLocaleDateString('fa-IR')
 });
 
@@ -308,140 +441,261 @@ save();
 }
 
 function addGoal(){
-let title=document.getElementById('goalTitle').value.trim();
-let text=document.getElementById('goalText').value.trim();
-let progress=Math.max(0,Math.min(100,Number(document.getElementById('goalProgress').value)));
-
+let title=goalTitle.value.trim();
 if(!title){alert('عنوان هدف را وارد کن');return;}
 
 data.goals.unshift({
-id:Date.now(),title,text,progress,
+id:Date.now(),
+title,
+text:goalText.value,
+progress:Math.max(0,Math.min(100,Number(goalProgress.value))),
 created:new Date().toLocaleDateString('fa-IR')
 });
 
-document.getElementById('goalTitle').value='';
-document.getElementById('goalText').value='';
-document.getElementById('goalProgress').value=0;
+goalTitle.value='';
+goalText.value='';
+goalProgress.value=0;
 save();
 }
 
 function addNote(){
-let title=document.getElementById('noteTitle').value.trim();
-let text=document.getElementById('noteText').value.trim();
-let category=document.getElementById('noteCategory').value;
-
-if(!title){alert('عنوان یادداشت را وارد کن');return;}
+let title=noteTitle.value.trim();
+if(!title){alert('عنوان را وارد کن');return;}
 
 data.notes.unshift({
-id:Date.now(),title,text,category,
+id:Date.now(),
+title,
+text:noteText.value,
 created:new Date().toLocaleDateString('fa-IR')
 });
-document.getElementById('noteTitle').value='';
-document.getElementById('noteText').value='';
+
+noteTitle.value='';
+noteText.value='';
 save();
 }
 
 function addFinance(){
-let title=document.getElementById('financeTitle').value.trim();
-let amount=Number(document.getElementById('financeAmount').value);
-let type=document.getElementById('financeType').value;
-
-if(!title||amount<=0){
-alert('عنوان و مبلغ معتبر وارد کن');
-return;
-}
+let title=financeTitle.value.trim();
+let amount=Number(financeAmount.value);
+if(!title||amount<=0){alert('اطلاعات معتبر وارد کن');return;}
 
 data.finance.unshift({
-id:Date.now(),title,amount,type,
+id:Date.now(),title,amount,
+type:financeType.value
+});
+
+financeTitle.value='';
+financeAmount.value='';
+save();
+}
+
+function addNotebook(){
+let title=bookTitle.value.trim();
+if(!title){alert('نام دفتر را وارد کن');return;}
+
+notebooks.unshift({
+id:Date.now(),
+title,
+description:bookDescription.value,
+color:bookColor.value,
+chapters:[],
+entries:[]
+});
+
+bookTitle.value='';
+bookDescription.value='';
+save();
+}
+
+function openNotebook(id){
+currentBook=notebooks.find(b=>b.id===id);
+if(!currentBook)return;
+
+bookHeading.textContent=currentBook.title;
+bookDescriptionView.textContent=currentBook.description||'بدون توضیحات';
+
+renderChapters();
+showPage('bookDetails');
+}
+
+function addChapter(){
+let title=chapterTitle.value.trim();
+if(!title){alert('نام فصل را وارد کن');return;}
+
+currentBook.chapters.push({
+id:Date.now(),
+title
+});
+
+chapterTitle.value='';
+save();
+openNotebook(currentBook.id);
+}
+
+function addEntry(){
+let title=entryTitle.value.trim();
+let text=entryText.value.trim();
+let chapter=entryChapter.value;
+
+if(!title){alert('عنوان مطلب را وارد کن');return;}
+
+currentBook.entries.unshift({
+id:Date.now(),
+title,
+text,
+chapter,
 created:new Date().toLocaleDateString('fa-IR')
 });
 
-document.getElementById('financeTitle').value='';
-document.getElementById('financeAmount').value='';
+entryTitle.value='';
+entryText.value='';
+
 save();
+openNotebook(currentBook.id);
+}
+
+function renderChapters(){
+entryChapter.innerHTML='';
+
+currentBook.chapters.forEach(c=>{
+let option=document.createElement('option');
+option.value=c.id;
+option.textContent=c.title;
+entryChapter.appendChild(option);
+});
+
+bookContents.innerHTML='';
+
+currentBook.chapters.forEach(c=>{
+let div=document.createElement('div');
+div.className='chapter';
+
+let heading=document.createElement('h3');
+heading.textContent='📂 '+c.title;
+div.appendChild(heading);
+
+let edit=document.createElement('button');
+edit.className='secondary';
+edit.textContent='ویرایش فصل';
+edit.onclick=()=>{
+let title=prompt('نام جدید فصل:',c.title);
+if(title){
+c.title=title;
+save();
+openNotebook(currentBook.id);
+}
+};
+let del=document.createElement('button');
+del.className='secondary';
+del.textContent='حذف فصل';
+del.onclick=()=>{
+if(confirm('فصل و مطالب داخل آن حذف شوند؟')){
+currentBook.chapters=currentBook.chapters.filter(x=>x.id!==c.id);
+currentBook.entries=currentBook.entries.filter(x=>x.chapter!=c.id);
+save();
+openNotebook(currentBook.id);
+}
+};
+
+div.append(edit,del);
+
+currentBook.entries.filter(e=>e.chapter==c.id).forEach(e=>{
+let item=document.createElement('div');
+item.className='entry';
+
+let h=document.createElement('h3');
+h.textContent=e.title;
+
+let p=document.createElement('p');
+p.textContent=e.text;
+
+let editEntry=document.createElement('button');
+editEntry.className='secondary';
+editEntry.textContent='ویرایش مطلب';
+editEntry.onclick=()=>{
+let t=prompt('عنوان:',e.title);
+if(t===null)return;
+let body=prompt('متن:',e.text);
+if(body===null)return;
+e.title=t;
+e.text=body;
+save();
+openNotebook(currentBook.id);
+};
+
+let deleteEntry=document.createElement('button');
+deleteEntry.className='secondary';
+deleteEntry.textContent='حذف مطلب';
+deleteEntry.onclick=()=>{
+if(confirm('مطلب حذف شود؟')){
+currentBook.entries=currentBook.entries.filter(x=>x.id!==e.id);
+save();
+openNotebook(currentBook.id);
+}
+};
+
+item.append(h,p,editEntry,deleteEntry);
+div.appendChild(item);
+});
+
+bookContents.appendChild(div);
+});
+
+if(!currentBook.chapters.length){
+bookContents.innerHTML='<div class="empty">هنوز فصلی نساخته‌ای.</div>';
+}
+}
+
+function editNotebook(){
+let title=prompt('نام دفتر:',currentBook.title);
+if(title===null)return;
+let description=prompt('توضیحات:',currentBook.description);
+if(description===null)return;
+currentBook.title=title;
+currentBook.description=description;
+save();
+openNotebook(currentBook.id);
+}
+
+function deleteNotebook(){
+if(!confirm('تمام دفتر و مطالب آن حذف شوند؟'))return;
+notebooks=notebooks.filter(b=>b.id!==currentBook.id);
+currentBook=null;
+save();
+showPage('notebooks');
+}
+
+function renderNotebooks(){
+notebookGrid.innerHTML='';
+
+notebooks.forEach(b=>{
+let div=document.createElement('div');
+div.className='notebook';
+div.style.borderTopColor=b.color;
+
+let h=document.createElement('h3');
+h.textContent='📚 '+b.title;
+
+let p=document.createElement('p');
+p.textContent=b.description||'دفتر شخصی';
+
+let count=document.createElement('small');
+count.textContent=b.chapters.length+' فصل | '+b.entries.length+' مطلب';
+
+let open=document.createElement('button');
+open.className='primary';
+open.textContent='ورود به دفتر';
+open.onclick=()=>openNotebook(b.id);
+
+div.append(h,p,count,document.createElement('br'),document.createElement('br'),open);
+notebookGrid.appendChild(div);
+});
 }
 
 function removeItem(type,id){
-if(!confirm('این اطلاعات حذف شود؟'))return;
+if(!confirm('حذف شود؟'))return;
 data[type]=data[type].filter(x=>x.id!==id);
 save();
-}
-
-function editItem(type,id){
-let x=data[type].find(a=>a.id===id);
-let title=prompt('عنوان جدید:',x.title);
-if(title===null)return;
-let text=prompt('توضیحات جدید:',x.text||'');
-if(text===null)return;
-
-x.title=title.trim()||x.title;
-x.text=text;
-
-if(type==='goals'){
-let p=prompt('درصد پیشرفت (۰ تا ۱۰۰):',x.progress);
-if(p!==null)x.progress=Math.max(0,Math.min(100,Number(p)||0));
-}
-
-if(type==='notes'){
-let c=prompt('دسته‌بندی جدید:',x.category||'شخصی');
-if(c!==null)x.category=c;
-}
-
-save();
-}
-
-function makeItem(type,x){
-let div=document.createElement('div');
-div.className='item';
-
-let title=document.createElement('h3');
-title.textContent=x.title;
-div.appendChild(title);
-
-if(type==='goals'){
-let p=document.createElement('div');
-p.textContent='پیشرفت: '+x.progress+'٪';
-div.appendChild(p);
-
-let bar=document.createElement('div');
-bar.className='progress';
-let fill=document.createElement('div');
-fill.style.width=x.progress+'%';
-bar.appendChild(fill);
-div.appendChild(bar);
-}
-
-let details=document.createElement('p');
-details.textContent=x.text||'بدون توضیحات';
-div.appendChild(details);
-
-let info=document.createElement('small');
-info.textContent=
-(type==='finance'
-?Number(x.amount).toLocaleString('fa-IR')+' تومان | '+x.type+' | '
-:type==='notes'
-?(x.category||'')+' | '
-:'')+
-(x.date?'تاریخ برنامه: '+x.date+' | ':'')+
-(x.created?'ثبت: '+x.created:'');
-div.appendChild(info);
-
-let actions=document.createElement('div');
-actions.className='actions';
-
-let edit=document.createElement('button');
-edit.textContent='ویرایش';
-edit.className='edit';
-edit.onclick=()=>editItem(type,x.id);
-
-let del=document.createElement('button');
-del.textContent='حذف';
-del.className='delete';
-del.onclick=()=>removeItem(type,x.id);
-
-actions.append(edit,del);
-div.appendChild(actions);
-return div;
 }
 
 function render(type){
@@ -450,19 +704,40 @@ if(!box)return;
 
 box.innerHTML='';
 
-let q=document.getElementById('search').value.trim().toLowerCase();
+data[type].forEach(x=>{
+let div=document.createElement('div');
+div.className='item';
 
-let items=data[type].filter(x=>
-[x.title,x.text,x.category,x.type,x.date]
-.join(' ').toLowerCase().includes(q)
-);
+let h=document.createElement('h3');
+h.textContent=x.title;
 
-if(!items.length){
-box.innerHTML='<div class="empty">اطلاعاتی برای نمایش وجود ندارد.</div>';
-return;
+let p=document.createElement('p');
+p.textContent=x.text||'';
+
+div.append(h,p);
+
+if(type==='goals'){
+let progress=document.createElement('p');
+progress.textContent='پیشرفت: '+x.progress+'٪';
+
+let bar=document.createElement('div');
+bar.className='progress';
+
+let fill=document.createElement('div');
+fill.style.width=x.progress+'%';
+
+bar.appendChild(fill);
+div.append(progress,bar);
 }
 
-items.forEach(x=>box.appendChild(makeItem(type,x)));
+let del=document.createElement('button');
+del.textContent='حذف';
+del.className='secondary';
+del.onclick=()=>removeItem(type,x.id);
+
+div.appendChild(del);
+box.appendChild(div);
+});
 }
 
 function update(){
@@ -472,14 +747,22 @@ if(count)count.textContent=data[k].length.toLocaleString('fa-IR');
 render(k);
 });
 
-let recent=document.getElementById('recent');
-let all=keys.flatMap(k=>data[k].map(x=>({...x})))
-.sort((a,b)=>b.id-a.id).slice(0,5);
+let countBooks=document.getElementById('count-notebooks');
+if(countBooks)countBooks.textContent=notebooks.length.toLocaleString('fa-IR');
 
+renderNotebooks();
+
+let income=data.finance.filter(x=>x.type==='درآمد').reduce((s,x)=>s+x.amount,0);
+let expense=data.finance.filter(x=>x.type==='هزینه').reduce((s,x)=>s+x.amount,0);
+document.getElementById('income').textContent=income.toLocaleString('fa-IR');
+document.getElementById('expense').textContent=expense.toLocaleString('fa-IR');
+document.getElementById('balance').textContent=(income-expense).toLocaleString('fa-IR');
+
+let recent=document.getElementById('recent');
 recent.innerHTML='';
-if(!all.length){
-recent.textContent='هنوز فعالیتی ثبت نشده است.';
-}else{
+
+let all=keys.flatMap(k=>data[k]).slice(0,5);
+
 all.forEach(x=>{
 let p=document.createElement('p');
 p.textContent=x.title;
@@ -487,22 +770,10 @@ recent.appendChild(p);
 });
 }
 
-let income=data.finance
-.filter(x=>x.type==='درآمد')
-.reduce((s,x)=>s+x.amount,0);
-
-let expense=data.finance
-.filter(x=>x.type==='هزینه')
-.reduce((s,x)=>s+x.amount,0);
-
-document.getElementById('income').textContent=income.toLocaleString('fa-IR');
-document.getElementById('expense').textContent=expense.toLocaleString('fa-IR');
-document.getElementById('balance').textContent=(income-expense).toLocaleString('fa-IR');
-}
-
 update();
 
 </script>
+
 </body>
 </html>
 
