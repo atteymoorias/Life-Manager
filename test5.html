@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Manager Professional</title>
+
+<style>
+:root{
+--primary:#6558d3;
+--bg:#f4f5fb;
+--card:#ffffff;
+--text:#24243a;
+--muted:#85869a;
+--line:#e8e8f0;
+--green:#159b72;
+--red:#df5260;
+--orange:#e69a36;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,Arial;
+line-height:1.8;
+}
+
+button,input,textarea,select{font:inherit}
+
+button{cursor:pointer}
+
+header{
+background:var(--card);
+padding:17px 24px;
+border-bottom:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.brand{
+font-size:23px;
+font-weight:bold;
+color:var(--primary);
+}
+
+.layout{
+display:grid;
+grid-template-columns:245px 1fr;
+min-height:calc(100vh - 70px);
+}
+
+aside{
+background:var(--card);
+border-left:1px solid var(--line);
+padding:15px;
+height:calc(100vh - 70px);
+position:sticky;
+top:70px;
+overflow:auto;
+}
+
+nav{
+display:grid;
+gap:5px;
+}
+
+nav button{
+border:0;
+background:transparent;
+padding:11px;
+text-align:right;
+border-radius:9px;
+color:var(--text);
+}
+
+nav button.active,
+nav button:hover{
+background:#eeedff;
+color:var(--primary);
+font-weight:bold;
+}
+
+main{
+padding:25px;
+max-width:1500px;
+width:100%;
+margin:auto;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+h1{font-size:23px}
+h2{font-size:19px}
+h3{font-size:16px}
+
+.card{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:15px;
+padding:18px;
+margin-bottom:15px;
+box-shadow:0 3px 15px #2221;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px;
+}
+
+.stat{
+font-size:29px;
+font-weight:bold;
+color:var(--primary);
+}
+
+.muted{
+color:var(--muted);
+font-size:13px;
+}
+
+.form{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:12px;
+}
+
+label{
+display:grid;
+gap:5px;
+font-size:13px;
+}
+
+input,textarea,select{
+width:100%;
+padding:11px;
+border:1px solid var(--line);
+border-radius:9px;
+background:var(--card);
+color:var(--text);
+}
+
+textarea{
+min-height:85px;
+resize:vertical;
+}
+
+.wide{grid-column:1/-1}
+
+.btn{
+border:0;
+padding:9px 15px;
+border-radius:9px;
+background:var(--primary);
+color:white;
+}
+
+.btn.secondary{
+background:#eeedff;
+color:var(--primary);
+}
+
+.btn.good{
+background:#dcfce7;
+color:#166534;
+}
+
+.btn.danger{
+background:#fee2e2;
+color:#991b1b;
+}
+
+.toolbar{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin:12px 0;
+}
+
+.item{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:11px;
+padding:14px;
+margin:9px 0;
+}
+
+.item h3{margin:0}
+
+.item p{
+font-size:13px;
+color:var(--muted);
+white-space:pre-wrap;
+}
+
+.actions{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+margin-top:10px;
+}
+
+.progress{
+height:10px;
+background:var(--line);
+border-radius:20px;
+overflow:hidden;
+margin:10px 0;
+}
+
+.progress span{
+display:block;
+height:100%;
+background:var(--primary);
+}
+
+.badge{
+background:#eeedff;
+color:var(--primary);
+border-radius:20px;
+padding:4px 10px;
+font-size:11px;
+}
+
+.empty{
+padding:22px;
+text-align:center;
+color:var(--muted);
+border:1px dashed var(--line);
+border-radius:12px;
+}
+
+#toast{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#222;
+color:white;
+padding:12px 20px;
+border-radius:10px;
+display:none;
+z-index:100;
+}
+
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+aside{
+height:auto;
+position:static;
+border-left:0;
+border-bottom:1px solid var(--line);
+}
+nav{grid-template-columns:repeat(2,1fr)}
+main{padding:13px}
+header{position:static}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+<div class="brand">Life Manager</div>
+<div class="muted">سیستم جامع رشد و توسعه فردی</div>
+</div>
+<div id="today"></div>
+</header>
+
+<div class="layout">
+
+<aside>
+<nav id="nav"></nav>
+</aside>
+
+<main>
+
+<section id="dashboard" class="page active"></section>
+
+<section id="mission" class="page"></section>
+<section id="swot" class="page"></section>
+<section id="growthmap" class="page"></section>
+<section id="indicators" class="page"></section>
+<section id="alignment" class="page"></section>
+<section id="actionplan" class="page"></section>
+<section id="monitoring" class="page"></section>
+<section id="evaluation" class="page"></section>
+<section id="improvement" class="page"></section>
+
+<section id="goals" class="page"></section>
+<section id="projects" class="page"></section>
+<section id="tasks" class="page"></section>
+<section id="habits" class="page"></section>
+<section id="learning" class="page"></section>
+<section id="notes" class="page"></section>
+<section id="finance" class="page"></section>
+<section id="vision" class="page"></section>
+<section id="reports" class="page"></section>
+<section id="settings" class="page"></section>
+
+</main>
+</div>
+
+<div id="toast"></div>
+<script>
+'use strict';
+
+const DBKEY='lifeManagerData_v1';
+
+const names={
+dashboard:'🏠 داشبورد',
+mission:'🎯 رسالت زندگی',
+swot:'🔍 خودشناسی و SWOT',
+growthmap:'🗺 نقشه رشد',
+indicators:'📊 شاخص‌های رشد',
+alignment:'⚖️ همسویی اهداف',
+actionplan:'📋 برنامه عملیاتی',
+monitoring:'📈 پایش عملکرد',
+evaluation:'📝 ارزیابی',
+improvement:'🔄 اصلاح مسیر',
+goals:'⭐ اهداف',
+projects:'📁 پروژه‌ها',
+tasks:'☑️ وظایف',
+habits:'🔁 عادت‌ها',
+learning:'📚 یادگیری',
+notes:'📒 دفتر دانش',
+finance:'💰 امور مالی',
+vision:'🌄 چشم‌انداز',
+reports:'📊 گزارش‌ها',
+settings:'⚙️ تنظیمات'
+};
+
+const stores=[
+'goals','projects','tasks','habits',
+'learning','notes','transactions',
+'mission','swot','growthmap',
+'indicators','alignment','actionplan',
+'monitoring','evaluation','improvement',
+'vision'
+];
+
+let data={};
+
+function load(){
+
+try{
+data=JSON.parse(localStorage.getItem(DBKEY)||'{}');
+}catch(e){
+data={};
+}
+
+stores.forEach(s=>{
+if(!Array.isArray(data[s]))data[s]=[];
+});
+
+if(!data.settings)data.settings={
+color:'#6558d3',
+dark:false
+};
+
+}
+
+function save(){
+localStorage.setItem(DBKEY,JSON.stringify(data));
+}
+
+function uid(){
+return Date.now().toString(36)+Math.random().toString(36).slice(2);
+}
+
+function esc(v){
+return String(v??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
+}
+
+function val(id){
+return document.getElementById(id)?.value?.trim()||'';
+}
+
+function toast(message){
+let t=document.getElementById('toast');
+t.textContent=message;
+t.style.display='block';
+setTimeout(()=>t.style.display='none',2500);
+}
+
+function add(store,obj){
+data[store].push({
+id:uid(),
+createdAt:new Date().toISOString(),
+...obj
+});
+save();
+renderAll();
+toast('اطلاعات ثبت شد');
+}
+
+function update(store,id,patch){
+let x=data[store].find(v=>v.id===id);
+if(!x)return;
+Object.assign(x,patch);
+save();
+renderAll();
+}
+
+function remove(store,id){
+
+if(!confirm('این مورد حذف شود؟'))return;
+
+data[store]=data[store].filter(x=>x.id!==id);
+
+save();
+renderAll();
+}
+
+function navTo(page){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.toggle('active',p.id===page));
+
+document.querySelectorAll('#nav button')
+.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+
+render(page);
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function init(){
+
+document.getElementById('nav').innerHTML=
+Object.entries(names).map(([k,v])=>
+`<button data-page="${k}" onclick="navTo('${k}')">${v}</button>`
+).join('');
+
+document.getElementById('today').textContent=
+new Date().toLocaleDateString('fa-IR',{
+weekday:'long',
+year:'numeric',
+month:'long',
+day:'numeric'
+});
+
+}
+
+function head(title,desc=''){
+return `
+<div class="card">
+<h1>${title}</h1>
+<div class="muted">${desc}</div>
+</div>`;
+}
+
+function form(fields,button,handler){
+return `
+<form class="card form" onsubmit="${handler}(event)">
+${fields}
+<div class="wide">
+<button class="btn">${button}</button>
+</div>
+</form>`;
+}
+
+function field(label,id,placeholder='',type='text'){
+return `
+<label>${label}
+<input id="${id}" type="${type}" placeholder="${placeholder}">
+</label>`;
+}
+
+function area(label,id){
+return `
+<label class="wide">${label}
+<textarea id="${id}"></textarea>
+</label>`;
+}
+
+function item(store,x,extra=''){
+
+return `
+<div class="item">
+<h3>${esc(x.title||x.name||'بدون عنوان')}</h3>
+
+<p>${esc(x.description||x.content||x.note||'')}</p>
+
+${extra}
+
+<div class="actions">
+<button class="btn danger"
+onclick="remove('${store}','${x.id}')">
+حذف
+</button>
+</div>
+</div>`;
+}
+
+function list(store,extraFn){
+
+let arr=data[store]||[];
+
+if(!arr.length)
+return '<div class="empty">هنوز اطلاعاتی ثبت نشده است.</div>';
+
+return arr.map(x=>item(
+store,x,
+extraFn?extraFn(x):''
+)).join('');
+}
+
+function render(page){
+if(renderers[page])renderers[page]();
+}
+
+function renderAll(){
+Object.keys(renderers).forEach(k=>{
+let el=document.getElementById(k);
+if(el&&el.classList.contains('active'))render(k);
+});
+}
+function renderMission(){
+
+document.getElementById('mission').innerHTML=
+head('رسالت زندگی',
+'تعریف مأموریت، ارزش‌ها، هویت و جهت کلی زندگی')
+
++form(
+field('مأموریت من','m-purpose','چرا زندگی می‌کنم؟')
++field('هویت مطلوب','m-identity','می‌خواهم چه انسانی باشم؟')
++field('ارزش اصلی','m-value','مهم‌ترین ارزش من چیست؟')
++field('چشم‌انداز پنج‌ساله','m-future','پنج سال آینده')
++area('توضیحات تکمیلی','m-description'),
+'ذخیره رسالت',
+'addMission'
+)
+
++list('mission');
+}
+
+function addMission(e){
+e.preventDefault();
+
+add('mission',{
+title:val('m-purpose'),
+identity:val('m-identity'),
+value:val('m-value'),
+future:val('m-future'),
+description:val('m-description')
+});
+}
+
+function renderSwot(){
+
+let categories=[
+['strength','نقاط قوت','چه توانایی‌هایی دارم؟'],
+['weakness','نقاط ضعف','چه محدودیت‌هایی دارم؟'],
+['opportunity','فرصت‌ها','چه فرصت‌هایی در محیط من وجود دارد؟'],
+['threat','تهدیدها','چه عواملی مانع پیشرفت من می‌شوند؟']
+];
+
+document.getElementById('swot').innerHTML=
+head('تحلیل خودشناسی SWOT',
+'شناخت وضعیت فعلی و عوامل داخلی و خارجی مؤثر بر رشد')
+
++categories.map(c=>`
+
+<div class="card">
+<h2>${c[1]}</h2>
+<p class="muted">${c[2]}</p>
+
+<form class="form" onsubmit="addSwot(event,'${c[0]}')">
+${field('عنوان',`s-title-${c[0]}`)}
+${area('توضیحات',`s-desc-${c[0]}`)}
+<button class="btn">ثبت</button>
+</form>
+
+${data.swot.filter(x=>x.category===c[0]).map(x=>
+item('swot',x)
+).join('')}
+
+</div>
+
+`).join('');
+}
+
+function addSwot(e,category){
+
+e.preventDefault();
+
+add('swot',{
+title:val('s-title-'+category),
+description:val('s-desc-'+category),
+category
+});
+}
+function renderGrowthmap(){
+
+document.getElementById('growthmap').innerHTML=
+head('نقشه رشد فردی',
+'اهداف را در حوزه‌های مختلف زندگی مشخص کن.')
+
++form(
+field('عنوان حوزه','gm-title','مثلاً توسعه ارتباطات')
++`<label>نوع هدف
+<select id="gm-type">
+<option>کوتاه‌مدت</option>
+<option>میان‌مدت</option>
+<option>بلندمدت</option>
+</select></label>`
++field('مهلت','gm-date','','date')
++area('وضعیت مطلوب','gm-result')
++area('اقدامات موردنیاز','gm-actions'),
+'ثبت در نقشه رشد',
+'addGrowthmap'
+)
+
++list('growthmap',x=>`
+<p>نوع هدف: ${esc(x.type)}</p>
+<p>مهلت: ${esc(x.date)}</p>
+<p>نتیجه مطلوب: ${esc(x.result)}</p>
+<p>اقدامات: ${esc(x.actions)}</p>
+`);
+
+}
+
+function addGrowthmap(e){
+
+e.preventDefault();
+
+add('growthmap',{
+title:val('gm-title'),
+type:val('gm-type'),
+date:val('gm-date'),
+result:val('gm-result'),
+actions:val('gm-actions')
+});
+}
+function renderIndicators(){
+
+document.getElementById('indicators').innerHTML=
+head('شاخص‌های سنجش رشد',
+'برای هر توانمندی یک معیار قابل اندازه‌گیری تعریف کن.')
+
++form(
+field('نام شاخص','i-title','مثلاً مهارت ارتباطی')
++field('مقدار فعلی','i-current','0','number')
++field('مقدار مطلوب','i-target','100','number')
++field('واحد اندازه‌گیری','i-unit','مثلاً درصد یا ساعت')
++area('روش سنجش','i-method'),
+'ثبت شاخص',
+'addIndicator'
+)
+
++list('indicators',x=>{
+
+let current=Number(x.current)||0;
+let target=Number(x.target)||1;
+
+let p=Math.min(100,Math.max(0,current/target*100));
+
+return `
+<p>مقدار فعلی: ${current} ${esc(x.unit)}</p>
+<p>مقدار مطلوب: ${target} ${esc(x.unit)}</p>
+<div class="progress"><span style="width:${p}%"></span></div>
+<p>میزان تحقق: ${Math.round(p)}٪</p>
+<p>روش سنجش: ${esc(x.method)}</p>
+<button class="btn secondary"
+onclick="changeIndicator('${x.id}')">
+به‌روزرسانی مقدار
+</button>`;
+});
+}
+
+function addIndicator(e){
+
+e.preventDefault();
+
+add('indicators',{
+title:val('i-title'),
+current:Number(val('i-current')),
+target:Number(val('i-target')),
+unit:val('i-unit'),
+method:val('i-method')
+});
+}
+
+function changeIndicator(id){
+
+let x=data.indicators.find(v=>v.id===id);
+if(!x)return;
+
+let n=prompt('مقدار فعلی جدید را وارد کن:',x.current);
+
+if(n===null)return;
+
+if(!Number.isFinite(Number(n))){
+alert('عدد معتبر وارد کن');
+return;
+}
+
+update('indicators',id,{current:Number(n)});
+}
+function renderAlignment(){
+
+document.getElementById('alignment').innerHTML=
+head('همسویی اهداف',
+'بررسی هماهنگی بین ارزش‌ها، اهداف، زمان و منابع')
+
++form(
+field('عنوان هدف','a-title')
++field('ارتباط با رسالت','a-mission')
++field('میزان اهمیت از ۱ تا ۱۰','a-importance','5','number')
++field('میزان منابع موردنیاز','a-resource')
++area('تعارض‌ها یا موانع','a-conflict')
++area('راهکار هماهنگ‌سازی','a-solution'),
+'ثبت همسویی',
+'addAlignment'
+)
+
++list('alignment',x=>`
+<p>اهمیت: ${esc(x.importance)} از ۱۰</p>
+<p>ارتباط با رسالت: ${esc(x.mission)}</p>
+<p>منابع: ${esc(x.resource)}</p>
+<p>موانع: ${esc(x.conflict)}</p>
+<p>راهکار: ${esc(x.solution)}</p>
+`);
+}
+
+function addAlignment(e){
+
+e.preventDefault();
+
+add('alignment',{
+title:val('a-title'),
+mission:val('a-mission'),
+importance:Number(val('a-importance')),
+resource:val('a-resource'),
+conflict:val('a-conflict'),
+solution:val('a-solution')
+});
+}
+
+function renderActionplan(){
+
+document.getElementById('actionplan').innerHTML=
+head('برنامه عملیاتی',
+'تبدیل اهداف به اقدام‌های مشخص و قابل اجرا')
+
++form(
+field('عنوان اقدام','ap-title')
++field('هدف مرتبط','ap-goal')
++field('مسئول اجرا','ap-owner')
++field('تاریخ شروع','ap-start','','date')
++field('مهلت انجام','ap-date','','date')
++`<label>اولویت
+<select id="ap-priority">
+<option>عادی</option>
+<option>بالا</option>
+<option>فوری</option>
+</select></label>`
++area('شرح اقدام','ap-description')
++area('خروجی مورد انتظار','ap-result'),
+'ثبت اقدام',
+'addAction'
+)
+
++list('actionplan',x=>`
+<p>هدف مرتبط: ${esc(x.goal)}</p>
+<p>شروع: ${esc(x.start)}</p>
+<p>مهلت: ${esc(x.date)}</p>
+<p>اولویت: ${esc(x.priority)}</p>
+<p>خروجی: ${esc(x.result)}</p>
+`);
+}
+
+function addAction(e){
+
+e.preventDefault();
+
+add('actionplan',{
+title:val('ap-title'),
+goal:val('ap-goal'),
+owner:val('ap-owner'),
+start:val('ap-start'),
+date:val('ap-date'),
+priority:val('ap-priority'),
+description:val('ap-description'),
+result:val('ap-result'),
+done:false
+});
+}
+function renderMonitoring(){
+
+document.getElementById('monitoring').innerHTML=
+head('پایش عملکرد',
+'مقایسه برنامه با عملکرد واقعی')
+
++form(
+field('عنوان فعالیت','mo-title')
++field('برنامه مورد انتظار','mo-plan')
++field('عملکرد واقعی','mo-actual')
++field('تاریخ پایش','mo-date','','date')
++area('علت اختلاف','mo-reason')
++area('اقدام اصلاحی','mo-action'),
+'ثبت پایش',
+'addMonitoring'
+)
+
++list('monitoring',x=>`
+<p>برنامه: ${esc(x.plan)}</p>
+<p>عملکرد واقعی: ${esc(x.actual)}</p>
+<p>علت اختلاف: ${esc(x.reason)}</p>
+<p>اقدام اصلاحی: ${esc(x.action)}</p>
+`);
+}
+
+function addMonitoring(e){
+
+e.preventDefault();
+
+add('monitoring',{
+title:val('mo-title'),
+plan:val('mo-plan'),
+actual:val('mo-actual'),
+date:val('mo-date'),
+reason:val('mo-reason'),
+action:val('mo-action')
+});
+}
+
+function renderEvaluation(){
+
+document.getElementById('evaluation').innerHTML=
+head('ارزیابی دوره‌ای',
+'ارزیابی نتایج و یادگیری از تجربه‌ها')
+
++form(
+field('عنوان دوره ارزیابی','ev-title')
++field('تاریخ ارزیابی','ev-date','','date')
++field('امتیاز عملکرد از ۱۰۰','ev-score','0','number')
++area('مهم‌ترین دستاوردها','ev-achievement')
++area('مهم‌ترین ضعف‌ها','ev-weakness')
++area('درس‌هایی که آموختم','ev-lessons')
++area('نتیجه نهایی','ev-result'),
+'ثبت ارزیابی',
+'addEvaluation'
+)
+
++list('evaluation',x=>`
+<p>امتیاز: ${esc(x.score)} از ۱۰۰</p>
+<p>دستاوردها: ${esc(x.achievement)}</p>
+<p>ضعف‌ها: ${esc(x.weakness)}</p>
+<p>درس‌ها: ${esc(x.lessons)}</p>
+<p>نتیجه: ${esc(x.result)}</p>
+`);
+}
+
+function addEvaluation(e){
+
+e.preventDefault();
+
+add('evaluation',{
+title:val('ev-title'),
+date:val('ev-date'),
+score:Number(val('ev-score')),
+achievement:val('ev-achievement'),
+weakness:val('ev-weakness'),
+lessons:val('ev-lessons'),
+result:val('ev-result')
+});
+}
+function renderImprovement(){
+
+document.getElementById('improvement').innerHTML=
+head('اصلاح مسیر رشد',
+'بر اساس نتایج ارزیابی، مسیر آینده را بازطراحی کن.')
+
++form(
+field('موضوع نیازمند اصلاح','im-title')
++field('نوع اصلاح','im-type')
++field('مهلت اجرا','im-date','','date')
++area('مشکل شناسایی‌شده','im-problem')
++area('علت ریشه‌ای مشکل','im-cause')
++area('راهکار جدید','im-solution')
++area('نتیجه مورد انتظار','im-result'),
+'ثبت اصلاح مسیر',
+'addImprovement'
+)
+
++list('improvement',x=>`
+<p>نوع اصلاح: ${esc(x.type)}</p>
+<p>مشکل: ${esc(x.problem)}</p>
+<p>علت: ${esc(x.cause)}</p>
+<p>راهکار: ${esc(x.solution)}</p>
+<p>نتیجه مورد انتظار: ${esc(x.result)}</p>
+`);
+}
+
+function addImprovement(e){
+
+e.preventDefault();
+
+add('improvement',{
+title:val('im-title'),
+type:val('im-type'),
+date:val('im-date'),
+problem:val('im-problem'),
+cause:val('im-cause'),
+solution:val('im-solution'),
+result:val('im-result')
+});
+}
+function renderGoals(){
+
+document.getElementById('goals').innerHTML=
+head('مدیریت اهداف')
+
++form(
+field('عنوان هدف','g-title')
++field('مهلت','g-date','','date')
++field('درصد پیشرفت','g-progress','0','number')
++area('توضیحات','g-desc'),
+'ثبت هدف',
+'addGoal'
+)
+
++list('goals',x=>`
+<p>مهلت: ${esc(x.date)}</p>
+<div class="progress">
+<span style="width:${x.progress}%"></span>
+</div>
+<p>پیشرفت: ${x.progress}٪</p>
+<button class="btn secondary"
+onclick="changeProgress('${x.id}')">
+تغییر پیشرفت
+</button>
+`);
+}
+
+function addGoal(e){
+
+e.preventDefault();
+
+add('goals',{
+title:val('g-title'),
+date:val('g-date'),
+progress:Math.min(100,Math.max(0,Number(val('g-progress'))||0)),
+description:val('g-desc')
+});
+}
+
+function changeProgress(id){
+
+let x=data.goals.find(v=>v.id===id);
+if(!x)return;
+
+let n=prompt('درصد پیشرفت جدید:',x.progress);
+if(n===null)return;
+
+if(!Number.isFinite(Number(n)))return;
+
+update('goals',id,{
+progress:Math.min(100,Math.max(0,Number(n)))
+});
+}
+
+function renderProjects(){
+
+document.getElementById('projects').innerHTML=
+head('مدیریت پروژه‌ها')
+
++form(
+field('نام پروژه','p-title')
++field('مهلت','p-date','','date')
++area('توضیحات','p-desc'),
+'ثبت پروژه',
+'addProject'
+)
+
++list('projects',x=>`
+<p>مهلت: ${esc(x.date)}</p>
+<button class="btn good"
+onclick="update('projects','${x.id}',{done:${!x.done}})">
+${x.done?'بازگرداندن':'تکمیل پروژه'}
+</button>
+`);
+}
+
+function addProject(e){
+
+e.preventDefault();
+
+add('projects',{
+title:val('p-title'),
+date:val('p-date'),
+description:val('p-desc'),
+done:false
+});
+}
+
+function renderTasks(){
+
+document.getElementById('tasks').innerHTML=
+head('وظایف اجرایی')
+
++form(
+field('عنوان وظیفه','t-title')
++field('تاریخ انجام','t-date','','date')
++`<label>اولویت
+<select id="t-priority">
+<option>عادی</option>
+<option>بالا</option>
+<option>فوری</option>
+</select></label>`
++area('توضیحات','t-desc'),
+'ثبت وظیفه',
+'addTask'
+)
+
++list('tasks',x=>`
+<p>تاریخ: ${esc(x.date)}</p>
+<p>اولویت: ${esc(x.priority)}</p>
+<button class="btn good"
+onclick="update('tasks','${x.id}',{done:${!x.done}})">
+${x.done?'بازگرداندن':'انجام شد'}
+</button>
+`);
+}
+
+function addTask(e){
+
+e.preventDefault();
+
+add('tasks',{
+title:val('t-title'),
+date:val('t-date'),
+priority:val('t-priority'),
+description:val('t-desc'),
+done:false
+});
+}
+function renderHabits(){
+
+document.getElementById('habits').innerHTML=
+head('عادت‌های روزانه')
+
++form(
+field('نام عادت','h-title')
++field('هدف هفتگی','h-target','5','number'),
+'ثبت عادت',
+'addHabit'
+)
+
++list('habits',x=>`
+<p>هدف هفتگی: ${x.target}</p>
+<button class="btn good"
+onclick="habitToday('${x.id}')">
+ثبت انجام امروز
+</button>
+<p>تعداد دفعات ثبت‌شده: ${(x.logs||[]).length}</p>
+`);
+}
+
+function addHabit(e){
+
+e.preventDefault();
+
+add('habits',{
+title:val('h-title'),
+target:Number(val('h-target')),
+logs:[]
+});
+}
+
+function habitToday(id){
+
+let x=data.habits.find(v=>v.id===id);
+if(!x)return;
+
+let today=new Date().toISOString().slice(0,10);
+
+x.logs=x.logs||[];
+
+if(x.logs.includes(today)){
+toast('امروز قبلاً ثبت شده است');
+return;
+}
+
+x.logs.push(today);
+save();
+renderAll();
+}
+
+function renderLearning(){
+
+document.getElementById('learning').innerHTML=
+head('یادگیری و توسعه مهارت')
+
++form(
+field('عنوان مهارت یا کتاب','l-title')
++field('منبع یادگیری','l-source')
++field('درصد پیشرفت','l-progress','0','number')
++area('یادداشت و آموخته‌ها','l-note'),
+'ثبت یادگیری',
+'addLearning'
+)
+
++list('learning',x=>`
+<p>منبع: ${esc(x.source)}</p>
+<p>پیشرفت: ${x.progress}٪</p>
+<div class="progress">
+<span style="width:${x.progress}%"></span>
+</div>
+`);
+}
+
+function addLearning(e){
+
+e.preventDefault();
+
+add('learning',{
+title:val('l-title'),
+source:val('l-source'),
+progress:Math.min(100,Math.max(0,Number(val('l-progress'))||0)),
+note:val('l-note')
+});
+}
+
+function renderNotes(){
+
+document.getElementById('notes').innerHTML=
+head('دفتر دانش')
+
++form(
+field('عنوان یادداشت','n-title')
++field('برچسب','n-tag')
++area('متن یادداشت','n-content'),
+'ذخیره یادداشت',
+'addNote'
+)
+
++list('notes',x=>`
+<span class="badge">${esc(x.tag)}</span>
+<p>${esc(x.content)}</p>
+`);
+}
+
+function addNote(e){
+
+e.preventDefault();
+
+add('notes',{
+title:val('n-title'),
+tag:val('n-tag'),
+content:val('n-content')
+});
+}
+function renderFinance(){
+
+let income=data.transactions
+.filter(x=>x.type==='income')
+.reduce((a,x)=>a+x.amount,0);
+
+let expense=data.transactions
+.filter(x=>x.type==='expense')
+.reduce((a,x)=>a+x.amount,0);
+
+document.getElementById('finance').innerHTML=
+head('مدیریت مالی')
+
++`<div class="grid">
+<div class="card">درآمد کل<div class="stat">${income.toLocaleString('fa-IR')}</div></div>
+<div class="card">هزینه کل<div class="stat">${expense.toLocaleString('fa-IR')}</div></div>
+<div class="card">مانده<div class="stat">${(income-expense).toLocaleString('fa-IR')}</div></div>
+</div>`
+
++form(
+field('شرح تراکنش','f-title')
++field('مبلغ','f-amount','0','number')
++`<label>نوع
+<select id="f-type">
+<option value="income">درآمد</option>
+<option value="expense">هزینه</option>
+</select></label>`,
+'ثبت تراکنش',
+'addFinance'
+)
+
++list('transactions',x=>`
+<p>${x.type==='income'?'درآمد':'هزینه'}:
+${Number(x.amount).toLocaleString('fa-IR')}</p>
+`);
+}
+
+function addFinance(e){
+
+e.preventDefault();
+
+add('transactions',{
+title:val('f-title'),
+amount:Number(val('f-amount')),
+type:val('f-type')
+});
+}
+
+function renderVision(){
+
+document.getElementById('vision').innerHTML=
+head('تابلوی چشم‌انداز')
+
++form(
+field('عنوان آرزو یا چشم‌انداز','v-title')
++field('لینک تصویر','v-image')
++area('توضیحات','v-desc'),
+'ثبت چشم‌انداز',
+'addVision'
+)
+
++list('vision',x=>`
+<p>${esc(x.description)}</p>
+${x.image?`<a href="${esc(x.image)}" target="_blank">مشاهده تصویر</a>`:''}
+`);
+}
+
+function addVision(e){
+
+e.preventDefault();
+
+add('vision',{
+title:val('v-title'),
+image:val('v-image'),
+description:val('v-desc')
+});
+}
+
+function renderReports(){
+
+let done=data.tasks.filter(x=>x.done).length;
+let total=data.tasks.length;
+
+let percent=total?Math.round(done/total*100):0;
+
+let indicators=data.indicators;
+
+document.getElementById('reports').innerHTML=
+head('گزارش جامع عملکرد')
+
++`<div class="grid">
+
+<div class="card">
+اهداف
+<div class="stat">${data.goals.length}</div>
+</div>
+
+<div class="card">
+پروژه‌ها
+<div class="stat">${data.projects.length}</div>
+</div>
+
+<div class="card">
+وظایف تکمیل‌شده
+<div class="stat">${done}/${total}</div>
+</div>
+
+<div class="card">
+شاخص‌های رشد
+<div class="stat">${indicators.length}</div>
+</div>
+
+<div class="card">
+عادت‌ها
+<div class="stat">${data.habits.length}</div>
+</div>
+
+</div>
+
+<div class="card">
+<h3>درصد تکمیل وظایف</h3>
+<div class="progress">
+<span style="width:${percent}%"></span>
+</div>
+${percent}٪
+</div>
+
+<div class="card">
+<h3>شاخص‌های رشد فردی</h3>
+${indicators.map(x=>`
+<p>${esc(x.title)}: ${x.current} از ${x.target}</p>
+`).join('')}
+</div>`;
+}
+function renderDashboard(){
+
+let done=data.tasks.filter(x=>x.done).length;
+let total=data.tasks.length;
+
+let percent=total?Math.round(done/total*100):0;
+
+document.getElementById('dashboard').innerHTML=
+
+head('داشبورد مدیریت زندگی',
+'نمای کلی وضعیت رشد و توسعه فردی')
+
++`<div class="grid">
+
+<div class="card">
+<h3>اهداف فعال</h3>
+<div class="stat">${data.goals.length}</div>
+</div>
+
+<div class="card">
+<h3>وظایف تکمیل‌شده</h3>
+<div class="stat">${done}/${total}</div>
+</div>
+
+<div class="card">
+<h3>شاخص‌های رشد</h3>
+<div class="stat">${data.indicators.length}</div>
+</div>
+
+<div class="card">
+<h3>پروژه‌ها</h3>
+<div class="stat">${data.projects.length}</div>
+</div>
+
+<div class="card">
+<h3>عادت‌ها</h3>
+<div class="stat">${data.habits.length}</div>
+</div>
+
+<div class="card">
+<h3>ارزیابی‌ها</h3>
+<div class="stat">${data.evaluation.length}</div>
+</div>
+
+</div>
+
+<div class="card">
+<h3>پیشرفت وظایف</h3>
+<div class="progress">
+<span style="width:${percent}%"></span>
+</div>
+${percent}٪
+</div>
+
+<div class="card">
+<h3>۹ مرحله رشد فردی</h3>
+${Object.entries({
+'رسالت زندگی':data.mission.length,
+'خودشناسی':data.swot.length,
+'نقشه رشد':data.growthmap.length,
+'شاخص‌های رشد':data.indicators.length,
+'همسویی':data.alignment.length,
+'برنامه عملیاتی':data.actionplan.length,
+'پایش':data.monitoring.length,
+'ارزیابی':data.evaluation.length,
+'اصلاح مسیر':data.improvement.length
+}).map(([k,v])=>`
+<p>${k}: ${v} مورد ثبت‌شده</p>
+`).join('')}
+</div>`;
+}
+
+function renderSettings(){
+
+document.getElementById('settings').innerHTML=
+head('تنظیمات و پشتیبان‌گیری')
+
++`<div class="card">
+
+<h3>رنگ اصلی برنامه</h3>
+
+<input type="color"
+value="${data.settings.color}"
+onchange="setColor(this.value)">
+
+</div>
+
+<div class="card">
+
+<h3>ذخیره اطلاعات</h3>
+
+<button class="btn" onclick="exportBackup()">
+دریافت فایل پشتیبان
+</button>
+
+<hr>
+
+<label>
+انتخاب فایل پشتیبان
+<input type="file" id="backupFile" accept=".json">
+</label>
+
+<button class="btn secondary" onclick="importBackup()">
+بازیابی اطلاعات
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>حذف اطلاعات</h3>
+
+<button class="btn danger" onclick="clearData()">
+حذف تمام اطلاعات
+</button>
+
+</div>`;
+}
+
+function setColor(color){
+
+data.settings.color=color;
+save();
+
+document.documentElement.style
+.setProperty('--primary',color);
+}
+
+function exportBackup(){
+
+let blob=new Blob([
+JSON.stringify({
+app:'Life Manager Professional',
+version:2,
+data:data
+},null,2)
+],{type:'application/json'});
+
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='life-manager-backup.json';
+a.click();
+
+URL.revokeObjectURL(a.href);
+}
+
+function importBackup(){
+
+let file=document.getElementById('backupFile').files[0];
+
+if(!file){
+alert('ابتدا فایل را انتخاب کن');
+return;
+}
+
+let reader=new FileReader();
+
+reader.onload=()=>{
+
+try{
+
+let backup=JSON.parse(reader.result);
+
+if(!backup.data)throw Error();
+
+if(!confirm('اطلاعات فعلی جایگزین شود؟'))return;
+
+data=backup.data;
+
+stores.forEach(s=>{
+if(!Array.isArray(data[s]))data[s]=[];
+});
+
+if(!data.settings)data.settings={color:'#6558d3'};
+
+save();
+renderAll();
+
+toast('بازیابی انجام شد');
+
+}catch(e){
+alert('فایل پشتیبان معتبر نیست');
+}
+
+};
+
+reader.readAsText(file);
+}
+
+function clearData(){
+
+if(!confirm('تمام اطلاعات حذف شود؟'))return;
+
+localStorage.removeItem(DBKEY);
+
+load();
+renderAll();
+
+toast('اطلاعات پاک شد');
+}
+const renderers={
+
+dashboard:renderDashboard,
+
+mission:renderMission,
+swot:renderSwot,
+growthmap:renderGrowthmap,
+indicators:renderIndicators,
+alignment:renderAlignment,
+actionplan:renderActionplan,
+monitoring:renderMonitoring,
+evaluation:renderEvaluation,
+improvement:renderImprovement,
+
+goals:renderGoals,
+projects:renderProjects,
+tasks:renderTasks,
+habits:renderHabits,
+learning:renderLearning,
+notes:renderNotes,
+finance:renderFinance,
+vision:renderVision,
+reports:renderReports,
+settings:renderSettings
+
+};
+
+load();
+
+init();
+
+document.documentElement.style
+.setProperty('--primary',data.settings.color||'#6558d3');
+
+renderDashboard();
+
+</script>
+
+</body>
+</html>
