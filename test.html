@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Manager</title>
+
+<style>
+•	{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: Tahoma, Arial, sans-serif;
+background: #f3f5f9;
+color: #263248;
+
+}
+
+header {
+background: #17243b;
+color: white;
+padding: 18px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+header h1 {
+font-size: 22px;
+}
+
+.container {
+display: flex;
+min-height: calc(100vh - 65px);
+
+}
+
+.sidebar {
+width: 230px;
+background: #202f49;
+padding: 20px 12px;
+flex-shrink: 0;
+}
+
+.sidebar button {
+display: block;
+width: 100%;
+padding: 13px;
+margin-bottom: 7px;
+border: none;
+border-radius: 8px;
+background: transparent;
+color: white;
+text-align: right;
+cursor: pointer;
+
+font-size: 14px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+background: #344967;
+}
+
+main {
+flex: 1;
+padding: 25px;
+min-width: 0;
+}
+
+.page {
+display: none;
+}
+
+.page.active {
+display: block;
+
+}
+
+h2 {
+margin-bottom: 20px;
+color: #17243b;
+}
+
+.cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.card {
+background: white;
+padding: 20px;
+border-radius: 12px;
+box-shadow: 0 2px 10px #0000000a;
+
+}
+
+.card h3 {
+font-size: 14px;
+color: #64748b;
+margin-bottom: 12px;
+}
+
+.card strong {
+font-size: 25px;
+}
+
+.panel {
+background: white;
+padding: 20px;
+border-radius: 12px;
+margin-bottom: 20px;
+box-shadow: 0 2px 10px #00000008;
+}
+
+input, textarea, select {
+width: 100%;
+padding: 12px;
+border: 1px solid #dce2eb;
+border-radius: 8px;
+margin: 7px 0 13px;
+font-family: inherit;
+font-size: 14px;
+}
+
+textarea {
+min-height: 100px;
+resize: vertical;
+}
+
+button.primary {
+background: #315b91;
+color: white;
+border: none;
+border-radius: 8px;
+
+padding: 11px 18px;
+cursor: pointer;
+font-family: inherit;
+}
+
+button.danger {
+background: #c94b4b;
+color: white;
+border: none;
+border-radius: 7px;
+padding: 7px 12px;
+cursor: pointer;
+}
+
+.item {
+background: #f7f9fc;
+padding: 14px;
+border-radius: 8px;
+margin-top: 10px;
+border-right: 4px solid #315b91;
+
+}
+
+.item small {
+display: block;
+color: #718096;
+margin-top: 8px;
+}
+
+.item button {
+margin-top: 10px;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+th, td {
+border-bottom: 1px solid #e5eaf1;
+padding: 12px;
+
+text-align: right;
+}
+
+@media(max-width:750px) {
+.container {
+flex-direction: column;
+}
+
+.sidebar {
+width: 100%;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 5px;
+}
+
+.sidebar button {
+margin: 0;
+font-size: 12px;
+}
+
+main {
+padding: 15px;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Life Manager</h1>
+<span>مدیریت هوشمند زندگی</span>
+</header>
+
+<div class="container">
+
+<nav class="sidebar">
+<button class="active" onclick="showPage('dashboard',this)">داشبورد</button>
+<button 
+
+onclick="showPage('planner',this)">برنامه‌ریزی</button>
+<button onclick="showPage('goals',this)">اهداف</button>
+<button onclick="showPage('projects',this)">پروژه‌ها</button>
+<button onclick="showPage('notes',this)">یادداشت‌ها</button>
+<button onclick="showPage('notebooks',this)">دفترخانه</button>
+<button onclick="showPage('media',this)">مرکز رسانه</button>
+<button onclick="showPage('finance',this)">امور مالی</button>
+<button onclick="showPage('journal',this)">روزنگار</button>
+
+<button onclick="showPage('reminders',this)">یادآورها</button>
+<button onclick="showPage('search',this)">جست‌وجو</button>
+<button onclick="showPage('reports',this)">گزارش‌ها</button>
+<button onclick="showPage('backup',this)">پشتیبان‌گیری</button>
+<button onclick="showPage('trash',this)">سطل زباله</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+<h2>داشبورد مدیریت زندگی</h2>
+
+
+<div class="cards">
+<div class="card">
+<h3>برنامه‌ها</h3>
+<strong id="count-plans">0</strong>
+</div>
+<div class="card">
+<h3>اهداف</h3>
+<strong id="count-goals">0</strong>
+</div>
+<div class="card">
+<h3>پروژه‌ها</h3>
+<strong id="count-projects">0</strong>
+</div>
+<div class="card">
+<h3>یادداشت‌ها</h3>
+<strong id="count-notes">0</strong>
+</div>
+</div>
+
+<div class="panel">
+<h3>نمای کلی زندگی</h3>
+<p>در این قسمت می‌توانی وضعیت فعالیت‌ها و اطلاعات خودت را مشاهده کنی.</p>
+</div>
+</section>
+<!-- برنامه ریزی -->
+<section id="planner" class="page">
+<h2>برنامه‌ریزی</h2>
+
+<div class="panel">
+<h3>ثبت برنامه جدید</h3>
+<input id="plan-title" placeholder="عنوان برنامه">
+<textarea id="plan-desc" placeholder="توضیحات برنامه"></textarea>
+<input id="plan-date" type="date">
+<select id="plan-status">
+<option value="در انتظار">در انتظار</option>
+<option value="در حال انجام">در حال انجام</option>
+<option value="انجام شده">انجام شده</option>
+
+</select>
+<button class="primary" onclick="addRecord('plans')">ثبت برنامه</button>
+</div>
+
+<div class="panel">
+<h3>فهرست برنامه‌ها</h3>
+<div id="plans-list"></div>
+</div>
+</section>
+
+<!-- اهداف -->
+<section id="goals" class="page">
+<h2>مدیریت اهداف</h2>
+
+<div class="panel">
+<h3>ثبت هدف جدید</h3>
+<input id="goal-title" placeholder="عنوان هدف">
+<textarea id="goal-desc" placeholder="چرا این هدف را انتخاب کرده‌ای؟"></textarea>
+
+<input id="goal-date" type="date" placeholder="مهلت دستیابی">
+<input id="goal-progress" type="number" min="0" max="100" placeholder="درصد پیشرفت">
+<button class="primary" onclick="addRecord('goals')">ثبت هدف</button>
+</div>
+
+<div class="panel">
+<h3>اهداف من</h3>
+<div id="goals-list"></div>
+</div>
+</section>
+
+<!-- پروژه ها -->
+<section id="projects" class="page">
+<h2>مدیریت پروژه‌ها</h2>
+
+<div class="panel">
+<h3>ایجاد پروژه جدید</h3>
+
+<input id="project-title" placeholder="نام پروژه">
+<textarea id="project-desc" placeholder="شرح پروژه"></textarea>
+<input id="project-date" type="date">
+<select id="project-status">
+<option value="شروع نشده">شروع نشده</option>
+<option value="در حال اجرا">در حال اجرا</option>
+<option value="تکمیل شده">تکمیل شده</option>
+</select>
+<button class="primary" onclick="addRecord('projects')">ایجاد پروژه</button>
+</div>
+
+<div class="panel">
+<h3>پروژه‌های من</h3>
+<div id="projects-list"></div>
+</div>
+</section>
+
+<!-- یادداشت ها -->
+<section id="notes" class="page">
+<h2>یادداشت‌ها</h2>
+
+<div class="panel">
+<h3>یادداشت جدید</h3>
+<input id="note-title" placeholder="عنوان یادداشت">
+<textarea id="note-content" placeholder="متن یادداشت خود را بنویس..."></textarea>
+<input id="note-tags" placeholder="برچسب‌ها، با ویرگول جدا کن">
+<button class="primary" onclick="addRecord('notes')">ذخیره یادداشت</button>
+</div>
+
+<div class="panel">
+<h3>یادداشت‌های ذخیره‌شده</h3>
+<div id="notes-list"></div>
+</div>
+
+</section>
+
+<!-- دفترخانه -->
+<section id="notebooks" class="page">
+<h2>دفترخانه اختصاصی</h2>
+
+<div class="panel">
+<h3>ساخت دفتر جدید</h3>
+<input id="book-title" placeholder="نام دفتر">
+<textarea id="book-desc" placeholder="موضوع و توضیحات دفتر"></textarea>
+<button class="primary" onclick="addRecord('notebooks')">ساخت دفتر</button>
+</div>
+
+<div class="panel">
+<h3>دفترهای من</h3>
+<div id="notebooks-list"></div>
+</div>
+
+</section>
+
+<!-- مرکز رسانه -->
+<section id="media" class="page">
+<h2>مرکز رسانه</h2>
+
+<div class="panel">
+<h3>افزودن فایل</h3>
+<p>تصویر، ویدئو، موسیقی و اسناد خود را انتخاب کن.</p>
+<input type="file" id="media-file" multiple>
+<button class="primary" onclick="addMedia()">ذخیره فایل‌ها</button>
+</div>
+
+<div class="panel">
+<h3>فایل‌های من</h3>
+<div id="media-list"></div>
+</div>
+</section>
+
+<!-- امور مالی -->
+<section id="finance" class="page">
+<h2>مدیریت مالی</h2>
+
+<div class="panel">
+<h3>ثبت تراکنش</h3>
+
+<select id="finance-type">
+<option value="income">درآمد</option>
+<option value="expense">هزینه</option>
+</select>
+
+<input id="finance-title" placeholder="عنوان تراکنش">
+<input id="finance-amount" type="number" placeholder="مبلغ">
+<input id="finance-date" type="date">
+
+<button class="primary" onclick="addFinance()">ثبت تراکنش</button>
+
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>مجموع درآمد</h3>
+<strong id="total-income">0</strong>
+</div>
+
+<div class="card">
+<h3>مجموع هزینه</h3>
+<strong id="total-expense">0</strong>
+</div>
+
+<div class="card">
+<h3>مانده</h3>
+<strong id="balance">0</strong>
+</div>
+</div>
+
+<div class="panel">
+
+<h3>تراکنش‌ها</h3>
+<div id="finance-list"></div>
+</div>
+</section>
+<!-- روزنگار -->
+<section id="journal" class="page">
+<h2>دفترچه روزانه</h2>
+
+<div class="panel">
+<h3>ثبت اتفاقات امروز</h3>
+<input id="journal-title" placeholder="عنوان امروز">
+<textarea id="journal-content" placeholder="امروز چه اتفاقی افتاد؟ چه آموختی؟ چه احساسی داشتی؟"></textarea>
+<button class="primary" onclick="addRecord('journal')">ثبت روزنگار</button>
+</div>
+
+<div class="panel">
+
+<h3>روزهای ثبت‌شده</h3>
+<div id="journal-list"></div>
+</div>
+</section>
+
+<!-- یادآورها -->
+<section id="reminders" class="page">
+<h2>یادآورها</h2>
+
+<div class="panel">
+<h3>یادآور جدید</h3>
+<input id="reminder-title" placeholder="عنوان یادآور">
+<textarea id="reminder-desc" placeholder="توضیحات"></textarea>
+<input id="reminder-date" type="datetime-local">
+<button class="primary" onclick="addRecord('reminders')">ثبت یادآور</button>
+</div>
+
+
+<div class="panel">
+<h3>فهرست یادآورها</h3>
+<div id="reminders-list"></div>
+</div>
+</section>
+
+<!-- جستجو -->
+<section id="search" class="page">
+<h2>جست‌وجوی سراسری</h2>
+
+<div class="panel">
+<input id="search-input" placeholder="عبارت موردنظر را جست‌وجو کن..." oninput="searchAll()">
+<div id="search-results"></div>
+</div>
+</section>
+
+<!-- گزارش ها -->
+<section id="reports" class="page">
+
+<h2>گزارش عملکرد</h2>
+
+<div class="cards">
+<div class="card">
+<h3>کل برنامه‌ها</h3>
+<strong id="report-plans">0</strong>
+</div>
+
+<div class="card">
+<h3>اهداف ثبت‌شده</h3>
+<strong id="report-goals">0</strong>
+</div>
+
+<div class="card">
+<h3>پروژه‌ها</h3>
+<strong id="report-projects">0</strong>
+</div>
+
+<div class="card">
+<h3>یادداشت‌ها</h3>
+
+<strong id="report-notes">0</strong>
+</div>
+</div>
+
+<div class="panel">
+<h3>وضعیت فعالیت‌ها</h3>
+<div id="report-details"></div>
+</div>
+</section>
+
+<!-- پشتیبان گیری -->
+<section id="backup" class="page">
+<h2>پشتیبان‌گیری و بازیابی</h2>
+
+<div class="panel">
+<h3>دریافت نسخه پشتیبان</h3>
+<p>با این گزینه اطلاعات ثبت‌شده را در قالب فایل JSON ذخیره کن.</p>
+<button class="primary" onclick="exportBackup()">دریافت فایل پشتیبان</
+
+button>
+</div>
+
+<div class="panel">
+<h3>بازیابی اطلاعات</h3>
+<p>فایل پشتیبان قبلی را انتخاب کن.</p>
+<input type="file" id="backup-file" accept=".json">
+<button class="primary" onclick="importBackup()">بازیابی اطلاعات</button>
+</div>
+</section>
+
+<!-- سطل زباله -->
+<section id="trash" class="page">
+<h2>سطل زباله</h2>
+
+<div class="panel">
+<p>موارد حذف‌شده در این قسمت نگهداری می‌شوند.</p>
+<div id="trash-list"></div>
+
+<button class="danger" onclick="emptyTrash()">پاک‌سازی کامل سطل زباله</button>
+</div>
+</section>
+
+</main>
+</div>
+<script>
+/* پایگاه اطلاعاتی برنامه */
+
+const DB = {
+plans: [],
+goals: [],
+projects: [],
+notes: [],
+notebooks: [],
+finance: [],
+journal: [],
+reminders: [],
+
+trash: []
+};
+
+const keys = Object.keys(DB);
+
+function loadData() {
+keys.forEach(key => {
+try {
+DB[key] = JSON.parse(localStorage.getItem('lm_' + key)) || [];
+} catch {
+DB[key] = [];
+}
+});
+}
+
+function saveData(key) {
+localStorage.setItem('lm_' + key, JSON.stringify(DB[key]));
+}
+
+
+function showPage(id, button) {
+document.querySelectorAll('.page').forEach(page => {
+page.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.sidebar button').forEach(btn => {
+btn.classList.remove('active');
+});
+
+if (button) button.classList.add('active');
+
+refreshAll();
+}
+
+/* ثبت اطلاعات */
+
+function addRecord(type) {
+const fields = {
+plans: ['plan-title', 'plan-desc', 'plan-date', 'plan-status'],
+goals: ['goal-title', 'goal-desc', 'goal-date', 'goal-progress'],
+projects: ['project-title', 'project-desc', 'project-date', 'project-status'],
+notes: ['note-title', 'note-content', 'note-tags'],
+notebooks: ['book-title', 'book-desc'],
+journal: ['journal-title', 'journal-content'],
+reminders: ['reminder-title', 'reminder-desc', 'reminder-date']
+};
+
+const ids = fields[type];
+const values = ids.map(id => document.getElementById(id).value.trim());
+
+
+if (!values[0]) {
+alert('لطفاً عنوان را وارد کن.');
+return;
+}
+
+const record = {
+id: Date.now() + Math.random(),
+title: values[0],
+description: values[1] || '',
+date: values[2] || new Date().toISOString().slice(0, 10),
+status: values[3] || '',
+createdAt: new Date().toISOString()
+};
+
+if (type === 'notes') {
+record.tags = values[2] || '';
+}
+
+if (type === 'goals') {
+record.progress = Math.max(0, Math.min(100, Number(values[3]) || 0));
+}
+
+DB[type].push(record);
+saveData(type);
+
+ids.forEach(id => {
+document.getElementById(id).value = '';
+});
+
+refreshAll();
+alert('اطلاعات با موفقیت ثبت شد.');
+}
+
+/* نمایش اطلاعات */
+
+function renderList(type) {
+const container = 
+
+document.getElementById(type + '-list');
+if (!container) return;
+
+container.innerHTML = '';
+
+DB[type].forEach(record => {
+const div = document.createElement('div');
+div.className = 'item';
+
+const title = document.createElement('strong');
+title.textContent = record.title;
+
+const description = document.createElement('p');
+description.textContent = record.description || '';
+
+const date = document.createElement('small');
+date.textContent = record.date || '';
+
+div.append(title, description, date);
+
+if (record.status) {
+const status = document.createElement('small');
+status.textContent = 'وضعیت: ' + record.status;
+div.appendChild(status);
+}
+
+if (record.progress !== undefined) {
+const progress = document.createElement('small');
+progress.textContent = 'پیشرفت: ' + record.progress + '%';
+div.appendChild(progress);
+}
+
+const del = document.createElement('button');
+del.className = 'danger';
+del.textContent = 'حذف';
+del.onclick = () => deleteRecord(type, record.id);
+
+div.appendChild(del);
+
+container.appendChild(div);
+});
+}
+
+/* حذف اطلاعات */
+
+function deleteRecord(type, id) {
+const record = DB[type].find(item => item.id === id);
+
+if (!record) return;
+
+if (!confirm('این مورد به سطل زباله منتقل شود؟')) return;
+
+DB.trash.push({
+...record,
+originalType: type,
+deletedAt: new Date().toISOString()
+});
+
+
+DB[type] = DB[type].filter(item => item.id !== id);
+
+saveData(type);
+saveData('trash');
+
+refreshAll();
+}
+
+/* سطل زباله */
+
+function renderTrash() {
+const container = document.getElementById('trash-list');
+container.innerHTML = '';
+
+DB.trash.forEach(record => {
+const div = document.createElement('div');
+div.className = 'item';
+
+const title = document.createElement('strong');
+title.textContent = record.title;
+
+const restore = document.createElement('button');
+restore.className = 'primary';
+restore.textContent = 'بازیابی';
+
+restore.onclick = () => {
+const type = record.originalType;
+
+if (!DB[type]) return;
+
+const restored = {...record};
+delete restored.originalType;
+delete restored.deletedAt;
+
+DB[type].push(restored);
+
+DB.trash = DB.trash.filter(item => item.id !== 
+
+record.id);
+
+saveData(type);
+saveData('trash');
+refreshAll();
+};
+
+div.append(title, restore);
+container.appendChild(div);
+});
+}
+
+function emptyTrash() {
+if (!confirm('تمام موارد سطل زباله برای همیشه حذف شوند؟')) return;
+
+DB.trash = [];
+saveData('trash');
+refreshAll();
+}
+
+
+/* به روزرسانی داشبورد */
+
+function refreshDashboard() {
+const counters = {
+'count-plans': DB.plans.length,
+'count-goals': DB.goals.length,
+'count-projects': DB.projects.length,
+'count-notes': DB.notes.length
+};
+
+Object.keys(counters).forEach(id => {
+document.getElementById(id).textContent = counters[id];
+});
+}
+
+/* به روزرسانی همه بخش ها */
+
+function refreshAll() {
+
+['plans', 'goals', 'projects', 'notes',
+'notebooks', 'journal', 'reminders'].forEach(renderList);
+
+renderTrash();
+refreshDashboard();
+refreshFinance();
+refreshReports();
+}
+
+loadData();
+</script>
+<script>
+
+/* =========================
+مدیریت امور مالی
+========================= */
+
+function addFinance() {
+const type = document.getElementById('finance-
+
+type').value;
+const title = document.getElementById('finance-title').value.trim();
+const amount = Number(document.getElementById('finance-amount').value);
+const date = document.getElementById('finance-date').value;
+
+if (!title || !amount || amount <= 0) {
+alert('عنوان و مبلغ معتبر وارد کن.');
+return;
+}
+
+DB.finance.push({
+id: Date.now() + Math.random(),
+type,
+title,
+amount,
+date: date || new Date().toISOString().slice(0, 10)
+
+});
+
+saveData('finance');
+
+document.getElementById('finance-title').value = '';
+document.getElementById('finance-amount').value = '';
+document.getElementById('finance-date').value = '';
+
+refreshAll();
+}
+
+function refreshFinance() {
+const list = document.getElementById('finance-list');
+if (!list) return;
+
+list.innerHTML = '';
+
+
+let income = 0;
+let expense = 0;
+
+DB.finance.forEach(item => {
+if (item.type === 'income') income += item.amount;
+else expense += item.amount;
+
+const div = document.createElement('div');
+div.className = 'item';
+
+const title = document.createElement('strong');
+title.textContent = item.title;
+
+const detail = document.createElement('p');
+detail.textContent =
+(item.type === 'income' ? 'درآمد' : 'هزینه') +
+' | ' + item.amount.toLocaleString('fa-IR') +
+' | ' + item.date;
+
+
+const del = document.createElement('button');
+del.className = 'danger';
+del.textContent = 'حذف';
+
+del.onclick = () => {
+if (!confirm('این تراکنش حذف شود؟')) return;
+
+DB.trash.push({
+...item,
+originalType: 'finance',
+deletedAt: new Date().toISOString()
+});
+
+DB.finance = DB.finance.filter(x => x.id !== item.id);
+
+saveData('finance');
+saveData('trash');
+refreshAll();
+
+};
+
+div.append(title, detail, del);
+list.appendChild(div);
+});
+
+document.getElementById('total-income').textContent =
+income.toLocaleString('fa-IR');
+
+document.getElementById('total-expense').textContent =
+expense.toLocaleString('fa-IR');
+
+document.getElementById('balance').textContent =
+(income - expense).toLocaleString('fa-IR');
+}
+
+/* =========================
+مرکز رسانه
+========================= */
+
+function addMedia() {
+const input = document.getElementById('media-file');
+const files = Array.from(input.files);
+
+if (!files.length) {
+alert('ابتدا فایل انتخاب کن.');
+return;
+}
+
+const saved = JSON.parse(localStorage.getItem('lm_media') || '[]');
+
+let completed = 0;
+
+files.forEach(file => {
+const reader = new FileReader();
+
+reader.onload = function(event) {
+saved.push({
+id: Date.now() + Math.random(),
+name: file.name,
+type: file.type,
+data: event.target.result,
+date: new Date().toISOString()
+});
+
+completed++;
+
+if (completed === files.length) {
+try {
+localStorage.setItem('lm_media', JSON.stringify(saved));
+input.value = '';
+renderMedia();
+
+alert('فایل‌ها ذخیره شدند.');
+} catch (error) {
+alert('فضای ذخیره‌سازی مرورگر کافی نیست. فایل‌های کمتری انتخاب کن.');
+}
+}
+};
+
+reader.readAsDataURL(file);
+});
+}
+
+function renderMedia() {
+const list = document.getElementById('media-list');
+if (!list) return;
+
+list.innerHTML = '';
+
+const saved = 
+
+JSON.parse(localStorage.getItem('lm_media') || '[]');
+
+saved.forEach(file => {
+const div = document.createElement('div');
+div.className = 'item';
+
+const name = document.createElement('strong');
+name.textContent = file.name;
+
+div.appendChild(name);
+
+if (file.type.startsWith('image/')) {
+const img = document.createElement('img');
+img.src = file.data;
+img.style.maxWidth = '180px';
+img.style.display = 'block';
+img.style.marginTop = '10px';
+div.appendChild(img);
+}
+
+
+const download = document.createElement('a');
+download.href = file.data;
+download.download = file.name;
+download.textContent = 'دریافت فایل';
+download.style.display = 'block';
+download.style.marginTop = '10px';
+
+const del = document.createElement('button');
+del.className = 'danger';
+del.textContent = 'حذف';
+
+del.onclick = () => {
+if (!confirm('این فایل حذف شود؟')) return;
+
+const updated = saved.filter(x => x.id !== file.id);
+localStorage.setItem('lm_media', JSON.stringify(updated));
+renderMedia();
+};
+
+
+div.append(download, del);
+list.appendChild(div);
+});
+}
+
+
+/* =========================
+جست وجوی سراسری
+========================= */
+
+function searchAll() {
+const query = document.getElementById('search-input')
+.value.trim().toLowerCase();
+
+const results = document.getElementById('search-results');
+results.innerHTML = '';
+
+if (!query) return;
+
+const types = [
+'plans', 'goals', 'projects',
+'notes', 'notebooks', 'journal', 'reminders'
+ ];
+
+let found = 0;
+
+types.forEach(type => {
+DB[type].forEach(item => {
+const text = (
+(item.title || '') + ' ' +
+(item.description || '')
+).toLowerCase();
+
+if (text.includes(query)) {
+found++;
+
+const div = document.createElement('div');
+
+div.className = 'item';
+
+const title = document.createElement('strong');
+title.textContent = item.title;
+
+const category = document.createElement('small');
+category.textContent = 'بخش: ' + type;
+
+div.append(title, category);
+results.appendChild(div);
+}
+});
+});
+
+if (!found) {
+results.textContent = 'موردی پیدا نشد.';
+}
+}
+
+
+/* =========================
+گزارش گیری
+========================= */
+
+function refreshReports() {
+const values = {
+'report-plans': DB.plans.length,
+'report-goals': DB.goals.length,
+'report-projects': DB.projects.length,
+'report-notes': DB.notes.length
+};
+
+Object.keys(values).forEach(id => {
+const element = document.getElementById(id);
+if (element) {
+element.textContent = values[id];
+}
+});
+
+const details = document.getElementById('report-details');
+
+if (details) {
+details.innerHTML = '';
+
+const completed = DB.plans.filter(
+x => x.status === 'انجام شده'
+).length;
+
+const running = DB.projects.filter(
+x => x.status === 'در حال اجرا'
+).length;
+
+details.innerHTML =
+'<p>برنامه‌های تکمیل‌شده: ' + completed + '</p>' +
+'<p>پروژه‌های در حال اجرا: ' + running + '</p>' +
+'<p>تعداد روزنگارها: ' + DB.journal.length + '</p>' +
+'<p>تعداد یادآورها: ' + DB.reminders.length + '</p>';
+}
+
+}
+
+
+/* =========================
+پشتیبان گیری
+========================= */
+
+function exportBackup() {
+const data = {
+version: 1,
+exportedAt: new Date().toISOString(),
+database: DB,
+media: JSON.parse(localStorage.getItem('lm_media') || '[]')
+};
+
+const blob = new Blob(
+[JSON.stringify(data, null, 2)],
+{type: 'application/json'}
+
+);
+
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+
+a.href = url;
+a.download = 'LifeManager-Backup.json';
+a.click();
+
+URL.revokeObjectURL(url);
+}
+
+
+/* =========================
+بازیابی اطلاعات
+========================= */
+
+function importBackup() {
+const input = document.getElementById('backup-file');
+
+
+if (!input.files.length) {
+alert('ابتدا فایل پشتیبان را انتخاب کن.');
+return;
+}
+
+if (!confirm('اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شوند؟')) {
+return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(event) {
+try {
+const backup = JSON.parse(event.target.result);
+
+if (!backup.database) {
+throw new Error('Invalid backup');
+}
+
+
+keys.forEach(key => {
+if (Array.isArray(backup.database[key])) {
+DB[key] = backup.database[key];
+saveData(key);
+}
+});
+
+if (Array.isArray(backup.media)) {
+localStorage.setItem(
+'lm_media',
+JSON.stringify(backup.media)
+);
+}
+
+refreshAll();
+renderMedia();
+
+alert('اطلاعات بازیابی شدند.');
+
+} catch (error) {
+alert('فایل پشتیبان معتبر نیست.');
+}
+};
+
+reader.readAsText(input.files[0]);
+}
+
+
+/* =========================
+راه اندازی اولیه
+========================= */
+
+renderMedia();
+refreshAll();
+
+</script>
+
+</body>
+</html>
