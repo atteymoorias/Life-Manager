@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Life Manager | مدیر زندگی</title>
+
+<style>
+
+:root{--primary:#4f46e5;--bg:#f5f6fb;--card:#fff;--text:#202438;--muted:#74798c;--line:#e7e9f1;--danger:#dc2626;--good:#16a34a}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+
+header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+
+.brand{font-size:21px;font-weight:bold;color:var(--primary)}.sub{font-size:12px;color:var(--muted)}
+
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 70px)}
+
+aside{background:var(--card);border-left:1px solid var(--line);padding:15px;position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto}
+
+nav{display:grid;gap:6px}nav button{border:0;background:transparent;text-align:right;padding:10px 12px;border-radius:9px;color:var(--text)}nav button.active,nav button:hover{background:#eeedff;color:var(--primary);font-weight:bold}
+
+main{padding:24px;max-width:1400px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
+
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.page-head h1{margin:0;font-size:24px}.muted{color:var(--muted);font-size:13px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #2221}
+
+.stat{font-size:28px;font-weight:bold;color:var(--primary);margin-top:5px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+
+.btn{border:0;border-radius:9px;padding:9px 14px;background:var(--primary);color:#fff}.btn.secondary{background:#eceeff;color:var(--primary)}.btn.danger{background:#fee2e2;color:#991b1b}.btn.good{background:#dcfce7;color:#166534}
+
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--card);color:var(--text)}textarea{min-height:75px;resize:vertical}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:end}.form label{display:grid;gap:5px;font-size:13px;color:var(--muted)}.form .wide{grid-column:1/-1}
+
+.list{display:grid;gap:9px}.item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.item h3{margin:0 0 4px;font-size:16px}.item p{margin:3px 0;color:var(--muted);font-size:13px;white-space:pre-wrap}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{font-size:12px;padding:6px 9px}
+
+.badge{display:inline-block;border-radius:20px;background:#eef2ff;color:#4338ca;padding:2px 9px;font-size:11px}.progress{height:9px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--primary)}
+
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}
+
+.empty{padding:22px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+
+.chart{display:flex;align-items:end;gap:9px;height:150px;padding:12px 4px}.bar{flex:1;min-width:18px;background:var(--primary);border-radius:6px 6px 0 0;position:relative}.bar small{position:absolute;bottom:-25px;left:0;right:0;text-align:center;font-size:10px;color:var(--muted)}
+
+#toast{position:fixed;bottom:20px;left:20px;background:#202438;color:#fff;padding:11px 17px;border-radius:10px;display:none;z-index:20}
+
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{height:auto;position:static;border-left:0;border-bottom:1px solid var(--line)}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{font-size:12px;text-align:center;padding:8px 3px}main{padding:14px}header{position:static}}
+
+@media(max-width:480px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head h1{font-size:20px}.item{display:block}.actions{margin-top:8px}}
+
+</style>
+
+</head>
+
+<body>
+
+<header><div><div class="brand">Life Manager</div><div class="sub">مدیریت هدفمند زندگی، زمان و پیشرفت</div></div><div id="todayLabel" class="muted"></div></header>
+
+<div class="layout">
+
+<aside><nav id="nav"></nav></aside>
+
+<main>
+
+<section id="dashboard" class="page active"></section>
+
+<section id="goals" class="page"></section>
+
+<section id="projects" class="page"></section>
+
+<section id="tasks" class="page"></section>
+
+<section id="habits" class="page"></section>
+
+<section id="time" class="page"></section>
+
+<section id="learning" class="page"></section>
+
+<section id="notes" class="page"></section>
+
+<section id="finance" class="page"></section>
+
+<section id="vision" class="page"></section>
+
+<section id="calendar" class="page"></section>
+
+<section id="reports" class="page"></section>
+
+<section id="reminders" class="page"></section>
+
+<section id="search" class="page"></section>
+
+<section id="favorites" class="page"></section>
+
+<section id="trash" class="page"></section>
+
+<section id="settings" class="page"></section>
+
+</main></div><div id="toast"></div>
+
+<script>
+
+'use strict';
+
+const DBKEY='lifeManagerData_v1';
+
+const names={dashboard:'🏠 داشبورد',goals:'🎯 اهداف',projects:'📁 پروژه‌ها',tasks:'☑️ وظایف',habits:'🔄 عادت‌ها',time:'⏱ مدیریت زمان',learning:'📚 یادگیری',notes:'📝 دفتر دانش',finance:'💰 امور مالی',vision:'🌄 چشم‌انداز',calendar:'📅 تقویم',reports:'📊 گزارش‌ها',reminders:'🔔 یادآورها',search:'🔎 جست‌وجو',favorites:'⭐ علاقه‌مندی‌ها',trash:'🗑 سطل زباله',settings:'⚙️ تنظیمات'};
+
+const stores=['goals','projects','tasks','habits','habitLogs','timeLogs','learning','notes','transactions','vision','events','reminders','favorites','trash'];
+
+let data={};let timer=null;let timerStart=0;let timerElapsed=0;
+
+function load(){try{data=JSON.parse(localStorage.getItem(DBKEY)||'{}')}catch(e){data={}}stores.forEach(s=>{if(!Array.isArray(data[s]))data[s]=[]});if(!data.settings)data.settings={theme:'light',color:'#4f46e5'};applySettings()}
+
+function persist(){localStorage.setItem(DBKEY,JSON.stringify(data))}
+
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+
+function add(store,obj){data[store].push({id:id(),createdAt:new Date().toISOString(),...obj});persist();renderAll()}
+
+function update(store,key,patch){const x=data[store].find(v=>v.id===key);if(x){Object.assign(x,patch);persist();renderAll()}}
+
+function remove(store,key){const x=data[store].find(v=>v.id===key);if(!x)return;if(!confirm('این مورد به سطل زباله منتقل شود؟'))return;data.trash.push({id:id(),store,record:x,deletedAt:new Date().toISOString()});data[store]=data[store].filter(v=>v.id!==key);persist();renderAll();toast('به سطل زباله منتقل شد')}
+
+function favorite(store,key){const i=data.favorites.findIndex(v=>v.store===store&&v.recordId===key);if(i>=0)data.favorites.splice(i,1);else data.favorites.push({id:id(),store,recordId:key});persist();renderAll();toast(i>=0?'از علاقه‌مندی‌ها حذف شد':'به علاقه‌مندی‌ها اضافه شد')}
+
+function navTo(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render(page);window.scrollTo({top:0,behavior:'smooth'})}
+
+function initNav(){document.getElementById('nav').innerHTML=Object.entries(names).map(([k,v])=>`<button data-page="${k}" onclick="navTo('${k}')">${v}</button>`).join('');document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+
+function head(title,desc=''){return `<div class="page-head"><div><h1>${title}</h1><div class="muted">${desc}</div></div></div>`}
+
+function form(fields,button,submit){return `<form class="card form" onsubmit="${submit}(event)">${fields}<div><button class="btn" type="submit">${button}</button></div></form>`}
+
+function field(label,id,placeholder='',type='text',extra=''){return `<label>${label}<input id="${id}" type="${type}" placeholder="${placeholder}" ${extra}></label>`}
+
+function area(label,id,placeholder=''){return `<label class="wide">${label}<textarea id="${id}" placeholder="${placeholder}"></textarea></label>`}
+
+function row(store,x,extra=''){return `<div class="item"><div><h3>${esc(x.title||x.name||'بدون عنوان')}</h3><p>${esc(x.description||x.content||x.note||'')}</p>${extra}</div><div class="actions"><button class="btn secondary" onclick="favorite('${store}','${x.id}')">☆</button><button class="btn danger" onclick="remove('${store}','${x.id}')">حذف</button></div></div>`}
+
+function list(items,store,extraFn){return items.length?`<div class="list">${items.map(x=>row(store,x,extraFn?extraFn(x):'')).join('')}</div>`:'<div class="empty">هنوز موردی ثبت نشده است.</div>'}
+
+function render(page){const fn=renderers[page];if(fn)fn()}
+
+function renderDashboard(){const goals=data.goals,projects=data.projects,tasks=data.tasks,done=tasks.filter(x=>x.done).length;const income=sum('income'),expense=sum('expense');document.getElementById('dashboard').innerHTML=head('داشبورد','نمای کلی وضعیت و فعالیت‌های شما')+`<div class="grid"><div class="card">اهداف ثبت‌شده<div class="stat">${goals.length}</div></div><div class="card">پروژه‌ها<div class="stat">${projects.length}</div></div><div class="card">وظایف تکمیل‌شده<div class="stat">${done}/${tasks.length}</div></div><div class="card">عادت‌ها<div class="stat">${data.habits.length}</div></div><div class="card">مانده مالی<div class="stat">${(income-expense).toLocaleString('fa-IR')}</div></div></div><div class="card"><h3>پیشرفت وظایف</h3><div class="progress"><span style="width:${tasks.length?done/tasks.length*100:0}%"></span></div><p class="muted">${tasks.length?Math.round(done/tasks.length*100):0} درصد وظایف انجام شده است.</p></div><div class="card"><h3>یادآورهای پیش‌رو</h3>${list(data.reminders.filter(x=>!x.done).slice(0,4),'reminders')}</div><div class="card"><h3>دسترسی سریع</h3><div class="toolbar">${['goals','tasks','habits','calendar','finance','reports'].map(k=>`<button class="btn secondary" onclick="navTo('${k}')">${names[k]}</button>`).join('')}</div></div>`}
+
+function renderGoals(){document.getElementById('goals').innerHTML=head('اهداف','هدف‌ها را روشن، قابل اندازه‌گیری و زمان‌دار تعریف کنید')+form(field('عنوان هدف','g-title','مثلاً یادگیری زبان')+field('مهلت','g-date','','date')+field('درصد پیشرفت','g-progress','0 تا 100','number','min="0" max="100"')+area('توضیحات','g-desc'),'ثبت هدف','addGoal')+list(data.goals,'goals',x=>`<div class="progress"><span style="width:${Math.min(100,Math.max(0,Number(x.progress)||0))}%"></span></div><p>${Number(x.progress)||0}٪ پیشرفت ${x.date?' | مهلت: '+esc(x.date):''}</p><button class="btn good" onclick="setProgress('goals','${x.id}')">به‌روزرسانی پیشرفت</button>`)}
+
+function addGoal(e){e.preventDefault();add('goals',{title:val('g-title'),date:val('g-date'),progress:Number(val('g-progress')||0),description:val('g-desc')})}
+
+function renderProjects(){document.getElementById('projects').innerHTML=head('پروژه‌ها','پروژه‌ها را به مراحل کوچک و قابل پیگیری تبدیل کنید')+form(field('نام پروژه','p-title','عنوان پروژه')+field('تاریخ پایان','p-date','','date')+area('توضیحات','p-desc'),'افزودن پروژه','addProject')+list(data.projects,'projects',x=>`<p>وضعیت: ${x.done?'تکمیل‌شده':'در حال انجام'} ${x.date?' | '+esc(x.date):''}</p><button class="btn good" onclick="update('projects','${x.id}',{done:${!x.done}})">تغییر وضعیت</button>`)}
+
+function addProject(e){e.preventDefault();add('projects',{title:val('p-title'),date:val('p-date'),description:val('p-desc'),done:false})}
+
+function renderTasks(){document.getElementById('tasks').innerHTML=head('وظایف','کارهای روزانه و اولویت‌های اجرایی')+form(field('عنوان وظیفه','t-title','چه کاری باید انجام شود؟')+field('تاریخ','t-date','','date')+`<label>اولویت<select id="t-priority"><option>معمولی</option><option>بالا</option><option>فوری</option></select></label>`+area('توضیحات','t-desc'),'افزودن وظیفه','addTask')+list(data.tasks,'tasks',x=>`<p>${x.done?'✓ انجام شده':'در انتظار'} | اولویت: ${esc(x.priority||'معمولی')} ${x.date?' | '+esc(x.date):''}</p><button class="btn good" onclick="update('tasks','${x.id}',{done:${!x.done}})">${x.done?'بازگرداندن':'انجام شد'}</button>`)}
+
+function addTask(e){e.preventDefault();add('tasks',{title:val('t-title'),date:val('t-date'),priority:val('t-priority'),description:val('t-desc'),done:false})}
+
+function renderHabits(){document.getElementById('habits').innerHTML=head('عادت‌ها','عادت‌های کوچک و تکرارشونده را ثبت و پیگیری کنید')+form(field('نام عادت','h-title','مثلاً مطالعه')+field('هدف هفتگی','h-target','مثلاً 5','number'),'افزودن عادت','addHabit')+list(data.habits,'habits',x=>`<p>هدف هفتگی: ${x.target||'—'} | ثبت امروز: ${x.today?'✓':''}</p><button class="btn good" onclick="update('habits','${x.id}',{today:${!x.today}})">ثبت / لغو امروز</button>`)}
+
+function addHabit(e){e.preventDefault();add('habits',{title:val('h-title'),target:Number(val('h-target')||0),today:false})}
+
+function renderTime(){document.getElementById('time').innerHTML=head('مدیریت زمان','زمان تمرکز را اندازه‌گیری و ثبت کنید')+`<div class="card"><h2 id="timerDisplay">00:00:00</h2><div class="toolbar"><button class="btn" onclick="startTimer()">شروع</button><button class="btn secondary" onclick="pauseTimer()">توقف موقت</button><button class="btn good" onclick="saveTimer()">ثبت زمان</button></div><p class="muted">زمان‌سنج تا زمانی که این صفحه باز است فعال می‌ماند.</p></div><h3>سوابق زمان</h3>${list(data.timeLogs,'timeLogs',x=>`<p>${esc(x.minutes)} دقیقه | ${esc(x.date)}</p>`)}`}
+
+function tick(){const s=Math.floor((timerElapsed+(timer?Date.now()-timerStart:0))/1000);document.getElementById('timerDisplay').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+
+function startTimer(){if(timer)return;timerStart=Date.now();timer=setInterval(tick,1000);toast('زمان‌سنج شروع شد')}
+
+function pauseTimer(){if(!timer)return;timerElapsed+=Date.now()-timerStart;clearInterval(timer);timer=null;tick()}
+
+function saveTimer(){if(timer){timerElapsed+=Date.now()-timerStart;clearInterval(timer);timer=null}const mins=Math.round(timerElapsed/60000);if(mins>0)add('timeLogs',{title:'زمان تمرکز',minutes:mins,date:new Date().toISOString().slice(0,10)});timerElapsed=0;tick();toast('زمان ثبت شد')}
+
+function renderLearning(){document.getElementById('learning').innerHTML=head('یادگیری','دوره‌ها، کتاب‌ها و مهارت‌هایی که دنبال می‌کنید')+form(field('عنوان','l-title','نام دوره یا مهارت')+field('منبع','l-source','کتاب، دوره، وب‌سایت')+field('پیشرفت درصدی','l-progress','0 تا 100','number','min="0" max="100"')+area('یادداشت','l-note'),'ثبت مورد یادگیری','addLearning')+list(data.learning,'learning',x=>`<p>منبع: ${esc(x.source||'—')} | پیشرفت: ${x.progress||0}٪</p><div class="progress"><span style="width:${x.progress||0}%"></span></div><button class="btn good" onclick="setProgress('learning','${x.id}')">تغییر پیشرفت</button>`)}
+
+function addLearning(e){e.preventDefault();add('learning',{title:val('l-title'),source:val('l-source'),progress:Number(val('l-progress')||0),note:val('l-note')})}
+
+function renderNotes(){document.getElementById('notes').innerHTML=head('دفتر دانش','ایده‌ها، آموخته‌ها و نکات مهم را نگهداری کنید')+form(field('عنوان','n-title','عنوان یادداشت')+field('برچسب','n-tag','مثلاً کتاب، کار، ایده')+area('متن یادداشت','n-content'),'ذخیره یادداشت','addNote')+list(data.notes,'notes',x=>`<span class="badge">${esc(x.tag||'بدون برچسب')}</span>`)}
+
+function addNote(e){e.preventDefault();add('notes',{title:val('n-title'),tag:val('n-tag'),content:val('n-content')})}
+
+function renderFinance(){const inc=sum('income'),out=sum('expense');document.getElementById('finance').innerHTML=head('امور مالی','درآمدها و هزینه‌ها را ثبت و بررسی کنید')+`<div class="grid"><div class="card">درآمد کل<div class="stat">${inc.toLocaleString('fa-IR')}</div></div><div class="card">هزینه کل<div class="stat">${out.toLocaleString('fa-IR')}</div></div><div class="card">مانده<div class="stat">${(inc-out).toLocaleString('fa-IR')}</div></div></div>`+form(field('شرح','f-title','مثلاً حقوق یا خرید')+field('مبلغ','f-amount','مبلغ','number','min="0"')+`<label>نوع<select id="f-type"><option value="income">درآمد</option><option value="expense">هزینه</option></select></label>`+field('تاریخ','f-date','','date'),'ثبت تراکنش','addTransaction')+list(data.transactions,'transactions',x=>`<p>${x.type==='income'?'درآمد':'هزینه'} | ${Number(x.amount).toLocaleString('fa-IR')} | ${esc(x.date||'')}</p>`)}
+
+function addTransaction(e){e.preventDefault();add('transactions',{title:val('f-title'),amount:Number(val('f-amount')||0),type:val('f-type'),date:val('f-date')||new Date().toISOString().slice(0,10)})}
+
+function sum(type){return data.transactions.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount||0),0)}
+
+function renderVision(){document.getElementById('vision').innerHTML=head('تابلوی چشم‌انداز','تصویر یا توصیف چیزهایی که می‌خواهید به آن‌ها برسید')+form(field('عنوان','v-title','چشم‌انداز من')+field('لینک تصویر','v-image','https://...')+area('توضیحات','v-desc'),'افزودن به چشم‌انداز','addVision')+list(data.vision,'vision',x=>x.image?`<p><a href="${esc(x.image)}" target="_blank" rel="noopener">مشاهده تصویر</a></p>`:'')}
+
+function addVision(e){e.preventDefault();add('vision',{title:val('v-title'),image:val('v-image'),description:val('v-desc')})}
+
+function renderCalendar(){document.getElementById('calendar').innerHTML=head('تقویم','ثبت رویدادها و برنامه‌های مهم؛ تاریخ‌ها بر اساس تقویم دستگاه هستند')+form(field('عنوان رویداد','c-title','عنوان')+field('تاریخ','c-date','','date')+field('ساعت','c-time','','time')+area('توضیحات','c-desc'),'ثبت رویداد','addEvent')+list(data.events,'events',x=>`<p>${esc(x.date)} ${esc(x.time||'')}</p>`)}
+
+function addEvent(e){e.preventDefault();add('events',{title:val('c-title'),date:val('c-date'),time:val('c-time'),description:val('c-desc')})}
+
+function renderReports(){const done=data.tasks.filter(x=>x.done).length;document.getElementById('reports').innerHTML=head('گزارش‌ها','خلاصه‌ای از داده‌های ثبت‌شده در برنامه')+`<div class="grid">${Object.entries({اهداف:data.goals.length,پروژه‌ها:data.projects.length,وظایف:data.tasks.length,'وظایف انجام‌شده':done,عادت‌ها:data.habits.length,یادگیری:data.learning.length,یادداشت‌ها:data.notes.length,رویدادها:data.events.length}).map(([k,v])=>`<div class="card">${k}<div class="stat">${v}</div></div>`).join('')}</div><div class="card"><h3>وضعیت وظایف</h3><div class="progress"><span style="width:${data.tasks.length?done/data.tasks.length*100:0}%"></span></div>${data.tasks.length?Math.round(done/data.tasks.length*100):0}٪ تکمیل</div>`}
+
+function renderReminders(){document.getElementById('reminders').innerHTML=head('یادآورها','یادآورهای زمان‌دار؛ اعلان مرورگر در صورت پشتیبانی')+form(field('عنوان','r-title','عنوان یادآور')+field('زمان','r-date','','datetime-local')+area('توضیحات','r-note'),'ثبت یادآور','addReminder')+list(data.reminders,'reminders',x=>`<p>${esc(x.date||'')} | ${x.done?'انجام‌شده':'در انتظار'}</p><button class="btn good" onclick="update('reminders','${x.id}',{done:${!x.done}})">تغییر وضعیت</button>`)}
+
+function addReminder(e){e.preventDefault();const d=val('r-date');add('reminders',{title:val('r-title'),date:d,note:val('r-note'),done:false});if(d&&new Date(d)<=new Date())toast('زمان یادآور گذشته است')}
+
+function renderSearch(){document.getElementById('search').innerHTML=head('جست‌وجوی سراسری','در عنوان و متن بخش‌های مختلف جست‌وجو کنید')+`<div class="card"><input id="searchInput" placeholder="عبارت موردنظر..." oninput="doSearch()"></div><div id="searchResults"></div>`}
+
+function doSearch(){const q=(document.getElementById('searchInput')?.value||'').trim().toLowerCase();const box=document.getElementById('searchResults');if(!q){box.innerHTML='<div class="empty">عبارتی برای جست‌وجو وارد کنید.</div>';return}let out=[];['goals','projects','tasks','habits','learning','notes','transactions','vision','events','reminders'].forEach(s=>data[s].forEach(x=>{if(JSON.stringify(x).toLowerCase().includes(q))out.push(row(s,x))}));box.innerHTML=out.length?`<div class="list">${out.join('')}</div>`:'<div class="empty">نتیجه‌ای پیدا نشد.</div>'}
+
+function renderFavorites(){const items=data.favorites.map(f=>({f,x:data[f.store]?.find(x=>x.id===f.recordId)})).filter(v=>v.x);document.getElementById('favorites').innerHTML=head('علاقه‌مندی‌ها','مواردی که ستاره‌دار کرده‌اید')+(items.length?`<div class="list">${items.map(v=>row(v.f.store,v.x)).join('')}</div>`:'<div class="empty">موردی ذخیره نشده است.</div>')}
+
+function renderTrash(){document.getElementById('trash').innerHTML=head('سطل زباله','موارد حذف‌شده را بازیابی یا برای همیشه حذف کنید')+`<div class="toolbar"><button class="btn danger" onclick="emptyTrash()">خالی کردن سطل زباله</button></div>`+(data.trash.length?`<div class="list">${data.trash.map(x=>`<div class="item"><div><h3>${esc(x.record.title||x.record.name||'بدون عنوان')}</h3><p>بخش: ${esc(x.store)}</p></div><div class="actions"><button class="btn good" onclick="restoreTrash('${x.id}')">بازیابی</button><button class="btn danger" onclick="deleteTrash('${x.id}')">حذف دائمی</button></div></div>`).join('')}</div>`:'<div class="empty">سطل زباله خالی است.</div>')}
+
+function restoreTrash(key){const x=data.trash.find(v=>v.id===key);if(!x)return;data[x.store].push(x.record);data.trash=data.trash.filter(v=>v.id!==key);persist();renderAll();toast('مورد بازیابی شد')}
+
+function deleteTrash(key){if(!confirm('حذف دائمی انجام شود؟'))return;data.trash=data.trash.filter(v=>v.id!==key);persist();render('trash')}
+
+function emptyTrash(){if(!confirm('تمام موارد سطل زباله برای همیشه حذف شوند؟'))return;data.trash=[];persist();render('trash')}
+
+function renderSettings(){document.getElementById('settings').innerHTML=head('تنظیمات','ظاهر برنامه و نگهداری اطلاعات')+`<div class="card"><h3>رنگ اصلی</h3><div class="toolbar">${['#4f46e5','#059669','#dc2626','#d97706','#7c3aed'].map(c=>`<button class="btn" style="background:${c}" onclick="setColor('${c}')">${c}</button>`).join('')}</div><label><input type="checkbox" style="width:auto" ${data.settings.dark?'checked':''} onchange="setDark(this.checked)"> حالت تیره</label></div><div class="card"><h3>پشتیبان‌گیری</h3><p class="muted">یک نسخه از تمام اطلاعات در قالب JSON ذخیره می‌شود.</p><button class="btn" onclick="exportBackup()">دریافت فایل پشتیبان</button><hr><label>بازیابی از فایل JSON<input type="file" id="backupFile" accept=".json,application/json"></label><button class="btn secondary" onclick="importBackup()">بازیابی اطلاعات</button></div><div class="card"><h3>پاک‌سازی اطلاعات</h3><button class="btn danger" onclick="clearAll()">حذف تمام اطلاعات برنامه</button></div>`}
+
+function setColor(c){data.settings.color=c;persist();applySettings();render('settings')}
+
+function setDark(v){data.settings.dark=v;persist();applySettings()}
+
+function applySettings(){if(!data.settings)return;document.documentElement.style.setProperty('--primary',data.settings.color||'#4f46e5');document.body.style.background=data.settings.dark?'#171923':'';document.body.style.color=data.settings.dark?'#f5f5f5':'';document.querySelectorAll('.card,.item,header,aside').forEach(e=>{if(data.settings.dark){e.style.background='#242735';e.style.borderColor='#3b4052'}else{e.style.background='';e.style.borderColor=''}})}
+
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'Life Manager',version:1,createdAt:new Date().toISOString(),data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='life-manager-backup.json';a.click();URL.revokeObjectURL(a.href)}
+
+function importBackup(){const f=document.getElementById('backupFile').files[0];if(!f){alert('ابتدا فایل پشتیبان را انتخاب کنید.');return}const r=new FileReader();r.onload=()=>{try{const b=JSON.parse(r.result);if(!b.data)throw Error();if(!confirm('اطلاعات فعلی جایگزین شود؟'))return;data=b.data;stores.forEach(s=>{if(!Array.isArray(data[s]))data[s]=[]});if(!data.settings)data.settings={};persist();applySettings();renderAll();toast('بازیابی انجام شد')}catch(e){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+
+function clearAll(){if(!confirm('تمام اطلاعات برای همیشه پاک شود؟'))return;localStorage.removeItem(DBKEY);load();renderAll();toast('اطلاعات پاک شد')}
+
+function val(id){return document.getElementById(id)?.value?.trim()||''}
+
+function setProgress(store,key){const x=data[store].find(v=>v.id===key);if(!x)return;const n=prompt('درصد پیشرفت را از ۰ تا ۱۰۰ وارد کنید:',x.progress||0);if(n===null)return;const v=Math.max(0,Math.min(100,Number(n)));if(!Number.isFinite(v))return alert('عدد معتبر وارد کنید');update(store,key,{progress:v})}
+
+const renderers={dashboard:renderDashboard,goals:renderGoals,projects:renderProjects,tasks:renderTasks,habits:renderHabits,time:renderTime,learning:renderLearning,notes:renderNotes,finance:renderFinance,vision:renderVision,calendar:renderCalendar,reports:renderReports,reminders:renderReminders,search:renderSearch,favorites:renderFavorites,trash:renderTrash,settings:renderSettings};
+
+function renderAll(){Object.keys(renderers).forEach(k=>{if(document.getElementById(k).classList.contains('active'))render(k)})}
+
+load();initNav();renderDashboard();
+
+</script>
+
+</body>
+
+</html>
