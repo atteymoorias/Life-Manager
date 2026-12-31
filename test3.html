@@ -882,6 +882,28 @@ hr{border:0;border-top:1px solid #e7ebf1}
  section.page .card,section.page .panel{padding:12px}
 }
 
+
+/* =====================================
+   B NAZANIN TYPOGRAPHY OVERRIDE
+   ===================================== */
+:root {
+  --lm-font-family: "B Nazanin", "BNazanin", "B Nazanin", Tahoma, sans-serif;
+}
+html, body,
+body h1, body h2, body h3, body h4, body h5, body h6,
+body p, body label, body button, body input, body select, body textarea,
+body option, body a, body li, body td, body th,
+body .card, body .panel, body .widget, body .stat-card,
+body .nav-link, body .sidebar, body .modal, body .toast,
+body .badge, body .tab, body .form-group, body .form-label,
+body .form-control, body .table, body .alert {
+  font-family: var(--lm-font-family) !important;
+}
+body input::placeholder,
+body textarea::placeholder {
+  font-family: var(--lm-font-family) !important;
+}
+
 </style>
 <meta content="Life Manager 2.0 — سامانه یکپارچه برنامه‌ریزی، مدیریت اهداف، پروژه‌ها و رشد فردی" name="description"/></head>
 <body>
