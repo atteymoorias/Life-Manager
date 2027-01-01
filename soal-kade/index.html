@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263b35">
+<title>سؤال‌کده | کتابخانه پرسش‌ها</title><link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--ink:#24332e;--muted:#75817b;--green:#29463c;--green2:#426b58;--paper:#f5f6f1;--card:#fff;--line:#e6e9e2;--soft:#edf2ed;--shadow:0 12px 35px #263b3510}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"B Nazanin","BNazanin",Tahoma,Arial,sans-serif;font-size:17px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}
+.sidebar{background:var(--green);color:#fff;padding:27px 18px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+.logo{width:43px;height:43px;border-radius:14px;background:#e6d3a8;color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:bold}
+.brand h1{font-size:25px;margin:0}.brand small{display:block;color:#c5d3ca;font-size:13px;margin-top:1px}.nav-title{color:#aebfb4;font-size:13px;padding:0 10px;margin-bottom:7px}
+.nav button{width:100%;border:0;background:transparent;color:#e5eee8;text-align:right;padding:11px 13px;border-radius:11px;margin:2px 0}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav button span{display:inline-block;width:28px}
+.sidebar-foot{margin-top:auto;color:#bdcdc3;font-size:13px;line-height:1.9;padding:12px}.main{min-width:0;padding:30px clamp(16px,4vw,48px) 55px;max-width:1450px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.greeting h2{margin:0;font-size:27px}.greeting p{margin:5px 0 0;color:var(--muted)}
+.top-actions{display:flex;gap:9px;align-items:center}.pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:var(--muted);font-size:14px}
+.primary,.secondary,.danger{border:0;border-radius:10px;padding:10px 17px}.primary{background:var(--green);color:#fff}.primary:hover{background:var(--green2)}.secondary{background:var(--soft);color:var(--green)}.danger{background:#fff0ee;color:#a3483f}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 25px}.stat,.panel,.folder-card,.question-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stat{padding:18px 20px}.stat label{color:var(--muted);font-size:14px}.stat strong{display:block;font-size:29px;margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 13px}.section-head h3{margin:0;font-size:21px}
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:13px}.folder-card{padding:17px;cursor:pointer;transition:.15s}.folder-card:hover{transform:translateY(-2px);border-color:#b9cbbd}
+.folder-icon{font-size:25px}.folder-card h4{margin:8px 0 2px;font-size:18px}.folder-card p{margin:0;color:var(--muted);font-size:14px}
+.toolbar{display:flex;gap:10px;align-items:center;margin:15px 0}.search{flex:1}.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 15px;outline:none}
+.question-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.question-card{padding:17px;cursor:pointer}.question-card:hover{border-color:#b9cbbd}
+.question-card h4{margin:0 0 7px;font-size:18px}.question-card p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-block;background:var(--soft);color:var(--green2);border-radius:20px;padding:3px 9px;font-size:12px}.view{display:none}.view.active{display:block}
+.panel{padding:20px;margin-top:15px}.panel p{color:var(--muted);line-height:1.9;margin:6px 0}.ai-box{background:#eef2ec;border:1px solid #dfe8df;border-radius:15px;padding:18px;margin-top:20px}
+.ai-box h3{margin:0 0 6px}.ai-note{font-size:13px;color:#718077}.suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.suggestion{border:1px solid #d6e0d6;background:#fff;border-radius:25px;padding:6px 12px;color:var(--green);font-size:14px}
+.field{margin:10px 0}.field label{display:block;margin-bottom:5px;font-size:15px;color:#53645a}.field input,.field textarea,.field select{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.field textarea{min-height:190px;resize:vertical;line-height:1.9}.field input:focus,.field textarea:focus,.search input:focus{border-color:#8ba995;box-shadow:0 0 0 3px #426b5814}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.back{border:0;background:transparent;color:var(--green2);padding:4px 0 12px}
+.detail-body{white-space:pre-wrap;line-height:2.1;margin-top:20px}.empty{padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d9e0d8;border-radius:14px}
+.footer{text-align:center;color:#99a39c;font-size:13px;margin-top:35px}
+@media(max-width:780px){.app{display:block}.sidebar{padding:12px 14px;gap:10px}.brand{padding:0 4px}.brand h1{font-size:21px}.nav{display:flex;overflow:auto;gap:5px}.nav-title,.sidebar-foot{display:none}.nav button{white-space:nowrap;width:auto;margin:0;padding:8px 12px}.main{padding:20px 15px 40px}.topbar{align-items:flex-start}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}}
+@media(max-width:420px){.topbar{display:block}.top-actions{margin-top:12px}.stats{grid-template-columns:repeat(3,1fr)}.stat label{font-size:12px}.stat strong{font-size:20px}.toolbar{align-items:stretch;flex-direction:column}}
+</style></head><body>
+<div class="app"><aside class="sidebar">
+<div class="brand"><div class="logo">س</div><div><h1>سؤال‌کده</h1><small>کتابخانه پرسش‌ها و ایده‌ها</small></div></div>
+<div><div class="nav-title">فضای کاری</div><nav class="nav">
+<button class="active" data-view="home"><span>⌂</span>داشبورد</button><button data-view="questions"><span>▤</span>همه سؤال‌ها</button><button data-view="folders"><span>▣</span>پوشه‌ها</button><button data-view="assistant"><span>✧</span>دستیار هوشمند</button>
+</nav></div><div class="sidebar-foot">نسخه آغازین سؤال‌کده<br>اطلاعات این نسخه روی همین دستگاه ذخیره می‌شود.</div>
+</aside><main class="main">
+<div class="topbar"><div class="greeting"><h2 id="page-title">سلام، به سؤال‌کده خوش آمدی</h2><p id="page-subtitle">ایده‌ها و پرسش‌هایت را اینجا جمع‌آوری کن.</p></div><div class="top-actions"><span class="pill">● حالت آفلاین فعال</span><button class="primary" id="new-question">＋ سؤال جدید</button></div></div>
+<section class="view active" id="view-home">
+<div class="stats"><div class="stat"><label>تعداد سؤال‌ها</label><strong id="stat-questions">۰</strong></div><div class="stat"><label>پوشه‌ها</label><strong id="stat-folders">۰</strong></div><div class="stat"><label>یادداشت‌های ذخیره‌شده</label><strong id="stat-notes">۰</strong></div></div>
+<div class="section-head"><h3>پوشه‌های موضوعی</h3><button class="secondary" id="add-folder-home">＋ پوشه جدید</button></div><div class="folder-grid" id="home-folders"></div>
+<div class="section-head"><h3>آخرین سؤال‌ها</h3><button class="secondary" data-go="questions">مشاهده همه</button></div><div class="question-list" id="recent-questions"></div>
+<div class="ai-box"><h3>✧ ارتباط میان ایده‌ها</h3><p>سؤال‌کده می‌تواند سؤال‌های نزدیک به هم را کنار هم نشان دهد. در این نسخه، پیشنهادها بر اساس واژه‌های مشترک و به‌صورت آزمایشی ساخته می‌شوند.</p><div class="ai-note">اتصال واقعی به هوش مصنوعی آنلاین در مرحله بعدی اضافه می‌شود.</div></div>
+</section>
+<section class="view" id="view-folders"><div class="section-head"><h3>پوشه‌های من</h3><button class="primary" id="add-folder">＋ ساخت پوشه</button></div><div class="folder-grid" id="all-folders"></div></section>
+<section class="view" id="view-questions"><div class="toolbar"><div class="search"><input id="search" placeholder="جست‌وجو در عنوان و متن سؤال‌ها..."></div><select id="filter-folder" class="pill"><option value="">همه پوشه‌ها</option></select></div><div class="question-list" id="all-questions"></div></section>
+<section class="view" id="view-editor"><button class="back" data-go="questions">← بازگشت به سؤال‌ها</button><div class="panel">
+<h3 id="editor-heading">ثبت سؤال جدید</h3><div class="field"><label for="q-title">عنوان سؤال</label><input id="q-title" placeholder="مثلاً چرا انسان از مرگ می‌ترسد؟"></div>
+<div class="field"><label for="q-folder">پوشه</label><select id="q-folder"></select></div><div class="field"><label for="q-content">یادداشت‌ها و توضیحات</label><textarea id="q-content" placeholder="هرچه درباره این موضوع می‌دانی، اینجا بنویس..."></textarea></div>
+<div class="actions"><button class="primary" id="save-question">ذخیره سؤال</button><button class="secondary" data-go="questions">انصراف</button></div></div></section>
+<section class="view" id="view-detail"><button class="back" data-go="questions">← بازگشت</button><div class="panel"><span class="tag" id="detail-folder"></span><h2 id="detail-title"></h2><div class="detail-body" id="detail-content"></div><div class="actions"><button class="primary" id="edit-question">ویرایش</button><button class="danger" id="delete-question">حذف سؤال</button></div></div><div class="ai-box"><h3>سؤال‌های مرتبط</h3><p class="ai-note">پیشنهادهای آزمایشی بر اساس کلمات مشترک؛ هنوز از مدل هوش مصنوعی استفاده نمی‌شود.</p><div class="suggestions" id="related-list"></div></div></section>
+<section class="view" id="view-assistant"><div class="panel"><h3>✧ دستیار سؤال‌کده</h3><p>در نسخه‌های بعدی، این بخش به هوش مصنوعی متصل می‌شود تا یادداشت‌هایت را تحلیل کند، منابع علمی را جست‌وجو کند و بین موضوعات ارتباط پیدا کند.</p><div class="field"><label>موضوعی که می‌خواهی درباره‌اش فکر کنیم</label><input id="assistant-topic" placeholder="مثلاً مرگ، اضطراب، خوشبختی..."></div><button class="primary" id="suggest-topic">پیدا کردن سؤال‌های نزدیک</button><div id="assistant-results" class="suggestions"></div></div><div class="ai-box"><strong>حریم خصوصی</strong><p>یادداشت‌ها در این نمونه فقط در حافظه مرورگر همین دستگاه ذخیره می‌شوند و هنوز به سرور یا هوش مصنوعی ارسال نمی‌شوند.</p></div></section>
+<div class="footer">سؤال‌کده · نسخه آزمایشی ۰.۱</div></main></div>
+<script>
+const KEY='soalkade-v1';
+const initial={folders:[{id:'f1',name:'روان‌شناسی',icon:'🧠'},{id:'f2',name:'شخصیت‌شناسی',icon:'🪞'},{id:'f3',name:'روابط و خانواده',icon:'🤝'},{id:'f4',name:'فلسفه زندگی',icon:'🌱'}],questions:[
+{id:'q1',title:'چرا انسان از مرگ می‌ترسد؟',folderId:'f4',content:'ترس از مرگ چه ریشه‌های روان‌شناختی دارد؟ آیا آگاهی از پایان زندگی می‌تواند به معنادارتر شدن زندگی کمک کند؟',updated:Date.now()-4000},
+{id:'q2',title:'ارتباط اضطراب با ترس از مرگ چیست؟',folderId:'f1',content:'بررسی رابطه اضطراب، عدم قطعیت و نگرانی درباره پایان زندگی.',updated:Date.now()-3000},
+{id:'q3',title:'معنای زندگی چگونه شکل می‌گیرد؟',folderId:'f4',content:'آیا معنا از درون فرد می‌آید یا در ارتباط با دیگران و تجربه‌های زندگی ساخته می‌شود؟',updated:Date.now()-2000},
+{id:'q4',title:'چگونه شخصیت افراد را بهتر بشناسیم؟',folderId:'f2',content:'نشانه‌های رفتاری، الگوهای تصمیم‌گیری و تفاوت میان رفتار موقعیتی و ویژگی پایدار شخصیت.',updated:Date.now()-1000}]};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||initial}catch(e){data=initial}if(!data.folders||!data.questions)data=initial;
+let editingId=null,currentId=null;const $=id=>document.getElementById(id);const fa=n=>Number(n).toLocaleString('fa-IR');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function folderName(id){return data.folders.find(f=>f.id===id)?.name||'بدون پوشه'}
+function go(view){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$('view-'+view).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));const titles={home:['سلام، به سؤال‌کده خوش آمدی','ایده‌ها و پرسش‌هایت را اینجا جمع‌آوری کن.'],folders:['پوشه‌های من','موضوعاتت را به هر شکلی که دوست داری دسته‌بندی کن.'],questions:['همه سؤال‌ها','در میان پرسش‌ها و یادداشت‌هایت جست‌وجو کن.'],assistant:['دستیار هوشمند','همراه فکری تو برای گسترش و ارتباط دادن ایده‌ها.'],editor:['صفحه سؤال','یادداشتت را ثبت یا ویرایش کن.'],detail:['جزئیات سؤال','یادداشت و ارتباط‌های مرتبط را ببین.']};$('page-title').textContent=titles[view][0];$('page-subtitle').textContent=titles[view][1];if(view==='questions')renderQuestions()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function folderCard(f){return '<div class="folder-card" data-folder="'+f.id+'"><div class="folder-icon">'+f.icon+'</div><h4>'+esc(f.name)+'</h4><p>'+fa(data.questions.filter(q=>q.folderId===f.id).length)+' سؤال</p></div>'}
+function questionCard(q){return '<article class="question-card" data-question="'+q.id+'"><h4>'+esc(q.title)+'</h4><p>'+esc(q.content||'بدون توضیحات')+'</p><span class="tag">'+esc(folderName(q.folderId))+'</span></article>'}
+function bindQuestionCards(){document.querySelectorAll('[data-question]').forEach(el=>el.addEventListener('click',()=>openDetail(el.dataset.question)))}
+function render(){ $('stat-questions').textContent=fa(data.questions.length);$('stat-folders').textContent=fa(data.folders.length);$('stat-notes').textContent=fa(data.questions.filter(q=>q.content.trim()).length);
+const foldersHtml=data.folders.map(folderCard).join('')||'<div class="empty">هنوز پوشه‌ای نساخته‌ای.</div>';$('home-folders').innerHTML=foldersHtml;$('all-folders').innerHTML=foldersHtml;
+document.querySelectorAll('[data-folder]').forEach(el=>el.addEventListener('click',()=>{$('filter-folder').value=el.dataset.folder;go('questions');renderQuestions()}));
+$('recent-questions').innerHTML=data.questions.slice().sort((a,b)=>b.updated-a.updated).slice(0,4).map(questionCard).join('')||'<div class="empty">هنوز سؤالی ثبت نشده است. اولین سؤال را اضافه کن.</div>';
+const opts=data.folders.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');$('q-folder').innerHTML=opts;$('filter-folder').innerHTML='<option value="">همه پوشه‌ها</option>'+opts;renderQuestions();bindQuestionCards()}
+function renderQuestions(){const term=($('search')?.value||'').trim().toLowerCase(),folder=$('filter-folder')?.value||'';const list=data.questions.filter(q=>(!folder||q.folderId===folder)&&(!term||(q.title+' '+q.content).toLowerCase().includes(term))).sort((a,b)=>b.updated-a.updated);$('all-questions').innerHTML=list.map(questionCard).join('')||'<div class="empty">موردی پیدا نشد.</div>';bindQuestionCards()}
+function startEditor(id){editingId=id||null;const q=data.questions.find(x=>x.id===id);$('editor-heading').textContent=q?'ویرایش سؤال':'ثبت سؤال جدید';$('q-title').value=q?.title||'';$('q-content').value=q?.content||'';$('q-folder').value=q?.folderId||data.folders[0]?.id||'';go('editor')}
+function saveQuestion(){const title=$('q-title').value.trim();if(!title){alert('لطفاً عنوان سؤال را بنویس.');return}const q={id:editingId||'q'+Date.now(),title,folderId:$('q-folder').value,content:$('q-content').value.trim(),updated:Date.now()};if(editingId)data.questions=data.questions.map(x=>x.id===editingId?q:x);else data.questions.push(q);editingId=null;persist();go('questions')}
+function tokens(s){return (s||'').toLowerCase().replace(/[؟?!،,.؛:()[\]]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['چگونه','چیست','برای','درباره','آیا','این','آن','شود','باشد','است'].includes(w))}
+function similarity(a,b){const A=new Set(tokens(a.title+' '+a.content));return tokens(b.title+' '+b.content).filter(w=>A.has(w)).length}
+function openDetail(id){const q=data.questions.find(x=>x.id===id);if(!q)return;currentId=id;$('detail-title').textContent=q.title;$('detail-folder').textContent=folderName(q.folderId);$('detail-content').textContent=q.content||'هنوز یادداشتی برای این سؤال ثبت نشده است.';const related=data.questions.filter(x=>x.id!==id&&similarity(q,x)>0).sort((a,b)=>similarity(q,b)-similarity(q,a)).slice(0,6);$('related-list').innerHTML=related.map(x=>'<button class="suggestion" data-related="'+x.id+'">'+esc(x.title)+'</button>').join('')||'<span class="ai-note">فعلاً سؤال مرتبطی پیدا نشد.</span>';document.querySelectorAll('[data-related]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.related)));go('detail')}
+function addFolder(){const name=prompt('نام پوشه جدید را بنویس:');if(!name||!name.trim())return;data.folders.push({id:'f'+Date.now(),name:name.trim(),icon:'📁'});persist()}
+$('new-question').onclick=()=>startEditor();$('save-question').onclick=saveQuestion;$('add-folder').onclick=addFolder;$('add-folder-home').onclick=addFolder;$('search').addEventListener('input',renderQuestions);$('filter-folder').addEventListener('change',renderQuestions);
+$('edit-question').onclick=()=>startEditor(currentId);$('delete-question').onclick=()=>{if(confirm('این سؤال حذف شود؟')){data.questions=data.questions.filter(q=>q.id!==currentId);persist();go('questions')}};
+$('suggest-topic').onclick=()=>{const t=$('assistant-topic').value.trim();if(!t){alert('یک موضوع بنویس.');return}const words=tokens(t);const found=data.questions.filter(q=>words.some(w=>tokens(q.title+' '+q.content).includes(w)));$('assistant-results').innerHTML=found.map(q=>'<button class="suggestion" data-assist="'+q.id+'">'+esc(q.title)+'</button>').join('')||'<span class="ai-note">در یادداشت‌های فعلی موردی با این واژه پیدا نشد.</span>';document.querySelectorAll('[data-assist]').forEach(b=>b.onclick=()=>openDetail(b.dataset.assist))};
+render();if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script></body></html>
